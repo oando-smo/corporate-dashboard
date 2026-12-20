@@ -10,13 +10,13 @@
   "inf": "ok, 287 rows to 2026-11-01",
   "fx": "ok, 976 rows to 2026-12-18",
   "unemp": "ok, 35 rows to 2025-01-01",
-  "gdpg": "ok, NBS workbook 1442, added 2026-09-30",
+  "gdpg": "ok, NBS workbook 1442, nothing new",
   "gdpc": "ok, nothing new",
   "theft": "seed (NUPRC and NEITI annual figures, kept by hand)",
-  "powG": "ok, NERC factsheets, added 2026-11-01",
+  "powG": "ok, NERC factsheets, nothing new",
   "powT": "seed (NERC quarterly reports, not drawn on the pages)",
-  "faac": "ok, FMINO FAAC releases, added 2026-11-01",
-  "faacG": "ok, FMINO FAAC releases, added 2026-11-01",
+  "faac": "ok, FMINO FAAC releases, nothing new",
+  "faacG": "ok, FMINO FAAC releases, nothing new",
   "events": "1035 rows, 0 new; feeds ok: CBN 5, OilPrice 2, NM1 1, NM2 8, NM3 10, NM4 9, BD1 6, BD2 27, BD3 36, PT1 0, PT2 4, NGX 3, NA1 0, HT1 0, UnempNM 43, UnempBD 46; failed: EIA (HTTP 403)"
  }
 }
