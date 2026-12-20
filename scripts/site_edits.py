@@ -11,9 +11,10 @@ EDITS = [
     ("src:'FAAC communiqués (OAGF, Ministry of Finance) via the corporate workbook'", "src:'FAAC communiqués, Federal Ministry of Information'", 1),
     # Desktop page widens with the screen (the shell keeps it between 16:10 and 21:9): the text size follows the frame
     # height as on the 1280 x 720 Power BI page, and the page is as many units wide as the frame allows, so cards and
-    # charts redraw wider instead of the text growing. Mobile is unchanged.
+    # charts redraw wider instead of the text growing. window.__cdxH (set in app.html) is the page height in app units:
+    # 720 is the Power BI size; a larger value draws everything smaller so more fits. Mobile is unchanged.
     ("function Dn(){var n=(l.innerWidth||c)/c;o.style.zoom=n,o.style.height=(l.innerHeight||u*n)/n+'px',",
-     "function Dn(){var n=s?(l.innerWidth||c)/c:Math.min((l.innerWidth||c)/c,(l.innerHeight||u)/u);o.style.zoom=n,s||(o.style.width=Math.max(c,(l.innerWidth||c*n)/n)+'px'),o.style.height=(l.innerHeight||u*n)/n+'px',", 1),
+     "function Dn(){var q=l.__cdxH||u,n=s?(l.innerWidth||c)/c:Math.min((l.innerWidth||c)/(c*q/u),(l.innerHeight||q)/q);o.style.zoom=n,s||(o.style.width=Math.max(c,(l.innerWidth||c*n)/n)+'px'),o.style.height=(l.innerHeight||u*n)/n+'px',", 1),
 ]
 s = open(P, encoding="utf-8").read()
 for a, b, n in EDITS:

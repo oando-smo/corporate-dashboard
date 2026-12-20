@@ -19,6 +19,11 @@
 <body>
 <div id="host"></div>
 <div id="msg"></div>
+<script>
+  // Page height in the app's own units for the desktop view. Power BI's page is 720; 780 draws text and objects about 8%
+  // smaller so the sizes match the Daily Situation and Scorecard sites and more headlines fit. Mobile ignores it.
+  window.__cdxH = 780;
+</script>
 <script src="engine/app-script.js"></script>
 <script>
 (function () {
