@@ -27,4 +27,5 @@ jobs:
       - name: Rebuild the figures and events from the web every 30 minutes
         env:
           GH_TOKEN: ${{ github.token }}
+          EIA_KEY: ${{ secrets.EIA_KEY }}   # free key from https://www.eia.gov/opendata/register.php, for world oil production and consumption
         run: bash scripts/loop.sh

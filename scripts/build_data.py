@@ -11,8 +11,9 @@ Output:
 
 Sources (every one is fetched on its own; a source that fails keeps the rows saved from earlier runs):
   brent      Yahoo Finance chart API, BZ=F daily close
-  gprod      EIA Short-Term Energy Outlook STEO_m.xlsx, sheet 3atab, world production (historical months only)
-  gcons      same file, world consumption
+  gprod      EIA Short-Term Energy Outlook STEO_m.xlsx, sheet 3atab, world production (historical months only);
+             when eia.gov refuses the download, the EIA API (needs the free key in the repository secret EIA_KEY)
+  gcons      same, world consumption
   ngx        NGX doclib API, NGXOILGAS index daily close
   nig        CBN GetAllCrudeOilPrices, domProd (mb/d)
   res        CBN GetAllReserves, last reading of each month ($ bn)
@@ -174,12 +175,50 @@ def steo():
     return rows
 
 
+def steo_api():
+    """EIA's own API for the same STEO series (PAPR_WORLD, PATC_WORLD). eia.gov refuses downloads from cloud machines,
+    so the workbook cannot be read on GitHub; the API can, with a free key saved as the repository secret EIA_KEY.
+    The API also holds STEO's forecast months, so only months up to the last historical month are kept: the month
+    before the current one once the month's STEO is out (it is always released before the 15th), else two months back."""
+    key = os.environ.get("EIA_KEY", "").strip()
+    if not key:
+        raise RuntimeError("workbook refused and no EIA_KEY secret for the EIA API")
+    if "api" in _STEO:
+        return _STEO["api"]
+    u = ("https://api.eia.gov/v2/steo/data/?api_key=" + urllib.parse.quote(key) +
+         "&frequency=monthly&data%5B0%5D=value&facets%5BseriesId%5D%5B%5D=PAPR_WORLD&facets%5BseriesId%5D%5B%5D=PATC_WORLD"
+         "&start=2022-01&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=asc&length=5000")
+    data = jget(u)["response"]["data"]
+    first = TODAY.replace(day=1)
+    last = (first - timedelta(days=1)).replace(day=1)
+    if TODAY.day < 15:
+        last = (last - timedelta(days=1)).replace(day=1)
+    prod, cons = {}, {}
+    for r in data:
+        d = r["period"] + "-01"
+        if d > last.isoformat():
+            continue
+        (prod if r["seriesId"] == "PAPR_WORLD" else cons)[d] = num(r["value"])
+    _STEO["api"] = [(d, prod[d], cons.get(d)) for d in sorted(prod) if prod[d] is not None]
+    return _STEO["api"]
+
+
+def steo_rows():
+    try:
+        return steo()
+    except Exception as e:
+        try:
+            return steo_api()
+        except Exception as e2:
+            raise RuntimeError("STEO workbook: %s; EIA API: %s" % (str(e)[:40], str(e2)[:80]))
+
+
 def s_gprod():
-    return [(d, p) for d, p, c in steo()]
+    return [(d, p) for d, p, c in steo_rows()]
 
 
 def s_gcons():
-    return [(d, c) for d, p, c in steo() if c is not None]
+    return [(d, c) for d, p, c in steo_rows() if c is not None]
 
 
 def s_ngx():
