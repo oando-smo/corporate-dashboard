@@ -38,6 +38,9 @@ from decimal import Decimal, ROUND_HALF_UP
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, "data", *p)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# eia.gov refuses requests that claim to be a web browser from a cloud machine, but serves the same files to a client that
+# names itself, as Power BI does. So eia.gov is asked with this honest name (20 Dec 2026).
+SITE_UA = "OandoSMO-CorporateDashboard/1.0 (+https://oando-smo.github.io/corporate-dashboard/)"
 LAGOS = timezone(timedelta(hours=1))
 TODAY = datetime.now(LAGOS).date()
 STATUS = {}
@@ -52,7 +55,8 @@ FMT = {"brent": 2, "gprod": 4, "gcons": 4, "ngx": 2, "nig": 4, "res": 4, "inf": 
 def get(url, tries=3, accept="*/*", timeout=60, binary=False):
     last = None
     for i in range(tries):
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+        ua = SITE_UA if "eia.gov/" in url else UA
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": accept})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 b = r.read()
@@ -777,8 +781,8 @@ def fetch_events():
                                  "Central Bank of Nigeria", NIGERIA_TAGS, TAGMAP_G, STOP_G, cutoff))
     run("OilPrice", lambda: make_rows(rss_items(get("https://oilprice.com/rss/main", tries=2, timeout=45), ENTS_GLOBAL),
                                       "OilPrice.com", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
-    # eia.gov refuses GitHub's machines (HTTP 403), so two more global oil news feeds stand in for EIA Today in Energy
-    # (added 20 Dec 2026, same global rules). World Oil's feed has no dates, so the date is read from the link.
+    # Two more global oil news feeds (added 20 Dec 2026, same global rules). World Oil's feed has no dates, so the date
+    # is read from the link.
     run("Rigzone", lambda: make_rows(rss_items(get("https://www.rigzone.com/news/rss/rigzone_latest.aspx", tries=2, timeout=45), ENTS_GLOBAL),
                                      "Rigzone", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
     run("WorldOil", lambda: make_rows(dated_by_link(rss_items(get("https://www.worldoil.com/rss?feed=news", tries=2, timeout=45), ENTS_GLOBAL)),
