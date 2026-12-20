@@ -2,8 +2,8 @@
  "asof": "2026-12-20T17:21:29Z",
  "status": {
   "brent": "ok, 3259 rows to 2026-12-18",
-  "gprod": "failed (HTTP 403), kept saved rows",
-  "gcons": "failed (HTTP 403), kept saved rows",
+  "gprod": "failed (STEO workbook: HTTP 403; EIA API: workbook refused and no EIA_KEY secret for the EIA API), kept saved rows",
+  "gcons": "failed (STEO workbook: HTTP 403; EIA API: workbook refused and no EIA_KEY secret for the EIA API), kept saved rows",
   "ngx": "ok, 4439 rows to 2026-12-18",
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-17",
