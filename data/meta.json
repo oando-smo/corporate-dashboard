@@ -2,8 +2,8 @@
  "asof": "2026-12-20T18:17:36Z",
  "status": {
   "brent": "ok, 3259 rows to 2026-12-18",
-  "gprod": "failed (STEO workbook: HTTP 403; EIA API: workbook refused and no EIA_KEY secret for the EIA API), kept saved rows",
-  "gcons": "failed (STEO workbook: HTTP 403; EIA API: workbook refused and no EIA_KEY secret for the EIA API), kept saved rows",
+  "gprod": "ok, 59 rows to 2026-11-01",
+  "gcons": "ok, 59 rows to 2026-11-01",
   "ngx": "ok, 4439 rows to 2026-12-18",
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-17",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "1039 rows, 0 new; feeds ok: CBN 5, OilPrice 1, Rigzone 3, WorldOil 0, NM1 1, NM2 8, NM3 10, NM4 9, BD1 7, BD2 27, BD3 36, PT1 0, PT2 4, NGX 3, NA1 0, HT1 0, UnempNM 43, UnempBD 46; failed: EIA (HTTP 403)"
+  "events": "1039 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 3, WorldOil 0, NM1 1, NM2 8, NM3 10, NM4 9, BD1 7, BD2 27, BD3 36, PT1 0, PT2 4, NGX 3, NA1 0, HT1 0, UnempNM 43, UnempBD 46"
  }
 }
