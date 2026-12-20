@@ -1,0 +1,30 @@
+name: Refresh data
+
+on:
+  schedule:
+    # Backup start only: the loop below restarts itself every few hours. A new run waits for the running one.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # lets the loop start its own next copy
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: Rebuild the figures and events from the web every 30 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/loop.sh

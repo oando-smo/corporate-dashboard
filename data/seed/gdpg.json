@@ -1,0 +1,50 @@
+{
+ "series": "gdpg",
+ "rows": [
+  [
+   "2024-03-31",
+   "2.2665"
+  ],
+  [
+   "2024-06-30",
+   "3.4847"
+  ],
+  [
+   "2024-09-30",
+   "3.8569"
+  ],
+  [
+   "2024-12-31",
+   "3.756"
+  ],
+  [
+   "2025-03-31",
+   "3.132"
+  ],
+  [
+   "2025-06-30",
+   "4.2326"
+  ],
+  [
+   "2025-09-30",
+   "3.9751"
+  ],
+  [
+   "2025-12-31",
+   "4.0691"
+  ],
+  [
+   "2026-03-31",
+   "3.885"
+  ],
+  [
+   "2026-06-30",
+   "4.43"
+  ],
+  [
+   "2026-09-30",
+   "4.9913"
+  ]
+ ],
+ "note": "NBS real GDP growth, year on year, rebased 2019 series from Q1 2024 (percent). History taken from the CORPORATE model on 20 Dec 2026; the workbook row holding Q3 2026 (4.9913) was dated 30 Jun 2026 by mistake and is replaced by the NBS figure for 30 Sep 2026."
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corporate Development Statistics | Oando</title>
+<meta name="description" content="Oando Corporate Development Statistics dashboard">
+<meta name="theme-color" content="#2E3092">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Corporate Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #2E3092; overflow: hidden; font-family: Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  #bar { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: #2E3092; color: #fff;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+         box-shadow: 0 2px 6px rgba(15,17,60,.25); }
+  .row { display: flex; align-items: center; height: 38px; gap: 6px; padding: 0 10px; box-sizing: border-box; }
+  .brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; flex: 1 1 auto; min-width: 0; }
+  .brand img { width: 24px; height: 24px; border-radius: 6px; display: block; flex: none; }
+  .brand b { font-size: 15px; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sw { flex: none; display: flex; background: rgba(255,255,255,.14); border-radius: 999px; padding: 2px; margin-left: 8px; }
+  .sw button { border: 0; background: transparent; color: #D9DAF5; font: 700 12px Helvetica, Arial, sans-serif; padding: 4px 11px;
+               border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .sw button.on { background: #F26B3A; color: #fff; }
+  .sw svg { width: 13px; height: 13px; }
+  .rl { flex: none; border: 0; background: rgba(255,255,255,.14); color: #fff; width: 28px; height: 28px; border-radius: 50%;
+        cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 6px; padding: 0; }
+  .rl svg { width: 14px; height: 14px; }
+  .rl.spin svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #stage { position: absolute; left: 0; right: 0; bottom: 0; background: #E4E6EF; overflow: hidden; }
+  .frame { position: absolute; border: 0; background: #E6E6E6; }
+  .frame.boxed { box-shadow: 0 2px 14px rgba(15,17,60,.18); }
+  .frame.hide { visibility: hidden; }
+  #load { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); color: #5A5D80; font-size: 14px; display: none; text-align: center; }
+  #load.show { display: block; }
+  #load i { display: block; width: 34px; height: 34px; margin: 0 auto 10px; border: 3px solid #D9DAF5; border-top-color: #2E3092; border-radius: 50%; animation: spin .9s linear infinite; }
+  .brand .short { display: none; }
+  body.ph .brand .full { display: none; }
+  body.ph .brand .short { display: inline; }
+  body.ph .sw button span { display: none; }
+  body.ph .sw button { padding: 4px 9px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="row">
+    <a class="brand"><img src="favicon.svg" alt=""><b><span class="full">Corporate Development Statistics</span><span class="short">Corporate Statistics</span></b></a>
+    <div class="sw" id="sw">
+      <button data-v="desktop" title="Desktop view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Desktop</span></button>
+      <button data-v="mobile" title="Mobile view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Mobile</span></button>
+    </div>
+    <button class="rl" id="rl" title="Refresh report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+</div>
+<div id="stage"><div id="load"><i></i>Loading report</div></div>
+
+<script>
+  // The report runs from app.html: the CORPORATE master HTML app from Power BI, drawn with figures that GitHub
+  // rebuilds from the web sources (scripts/build_data.py). New figures are drawn in place, with no reload.
+  var FORCE = "desktop";
+  var KEY = "cds";
+  function urlFor(view) { return "app.html?view=" + view; }
+  function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+  function put(store, k, v) { try { if (v === null) window[store].removeItem(k); else window[store].setItem(k, v); } catch (e) {} }
+
+  // ---- view: phones get the mobile view, tablets, foldables and computers get desktop
+  var FOLD = /SM-F9\d\d|Galaxy Z Fold|Pixel Fold|Surface Duo|iPhone Duo/i;
+  function phoneByUA() {
+    var ua = navigator.userAgent || "";
+    if (FOLD.test(ua) || /iPad|Tablet/i.test(ua)) return false;
+    var shortSide = Math.min(screen.width, screen.height);
+    if (shortSide > 600) return false;
+    // iPhone Duo does not name itself in the user agent: its outer screen is 466 points wide, every other iPhone 440 or less
+    if (/iPhone/i.test(ua) && shortSide >= 450) return false;
+    if (/Android.+Mobile|iPhone|iPod|Windows Phone|Mobile Safari/i.test(ua)) return true;
+    // a phone sending a computer's user agent has "Desktop site" switched on, so it gets the desktop view
+    return false;
+  }
+  // "m" when the browser asks for mobile pages, "d" when its Desktop site switch is on; a change means the viewer flipped it
+  function uaMode() {
+    var uad = navigator.userAgentData;
+    if (uad && typeof uad.mobile === "boolean") return uad.mobile ? "m" : "d";
+    return /Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent || "") ? "m" : "d";
+  }
+  var UAMODE = uaMode(), UAFLIP = false, KEEPVIEW = "";
+  (function () {
+    var k = null;
+    try { k = JSON.parse(get("sessionStorage", KEY + "-keep") || "null"); } catch (e) {}
+    var app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    if (!k && app) { try { k = JSON.parse(get("localStorage", KEY + "-keep") || "null"); } catch (e) {} }
+    if (k && k.ua && k.ua !== UAMODE) {
+      UAFLIP = true; k = null;
+      try { var u = new URL(location.href); if (u.searchParams.has("view")) { u.searchParams.delete("view"); history.replaceState(null, "", u.toString()); } } catch (e) {}
+    }
+    if (k && (k.view === "desktop" || k.view === "mobile")) KEEPVIEW = k.view;
+  })();
+  function detectView() {
+    var q = "";
+    try { q = new URLSearchParams(location.search).get("view") || ""; } catch (e) {}
+    if (q === "desktop" || q === "mobile") return Promise.resolve(q);
+    if (KEEPVIEW) return Promise.resolve(KEEPVIEW);
+    if (!UAFLIP && (FORCE === "desktop" || FORCE === "mobile")) return Promise.resolve(FORCE);
+    var guess = phoneByUA() ? "mobile" : "desktop";
+    var uad = navigator.userAgentData;
+    if (guess === "mobile" && uad && uad.getHighEntropyValues) {
+      var ask = uad.getHighEntropyValues(["model"]).then(function (v) { return FOLD.test(v.model || "") ? "desktop" : "mobile"; }, function () { return guess; });
+      var timeout = new Promise(function (r) { setTimeout(function () { r(guess); }, 600); });
+      return Promise.race([ask, timeout]);
+    }
+    return Promise.resolve(guess);
+  }
+  var VIEW = "desktop";
+  function keep() { var v = JSON.stringify({ view: VIEW, ua: UAMODE, at: Date.now() }); put("sessionStorage", KEY + "-keep", v); put("localStorage", KEY + "-keep", v); }
+
+  // ---- screen shape: the app sizes its text from the frame width and fills the height, so each view keeps a sensible
+  // shape and sits centred on grey when the window is outside it (desktop between 16:10 and 21:9, mobile no wider than 9:16)
+  function fit(f, view) {
+    var W = stage.clientWidth, H = stage.clientHeight, w, h;
+    if (view === "mobile") { w = Math.min(W, Math.round(H * 9 / 16)); h = H; }
+    else { w = Math.min(W, Math.round(H * 21 / 9)); h = Math.min(H, Math.round(w * 10 / 16)); }
+    f.style.width = w + "px"; f.style.height = h + "px";
+    f.style.left = Math.round((W - w) / 2) + "px"; f.style.top = Math.round((H - h) / 2) + "px";
+    f.classList.toggle("boxed", w < W - 1 || h < H - 1);
+  }
+  function layout() {
+    document.body.classList.toggle("ph", window.innerWidth < 600);
+    document.getElementById("stage").style.top = document.getElementById("bar").offsetHeight + "px";
+    for (var v in frames) { fit(frames[v].el, v); if (frames[v].next) fit(frames[v].next, v); }
+  }
+  function markBar() {
+    keep();
+    var s = document.querySelectorAll("#sw button");
+    for (var j = 0; j < s.length; j++) s[j].classList.toggle("on", s[j].getAttribute("data-v") === VIEW);
+  }
+
+  // ---- frames: one report per view, loaded once
+  var stage = document.getElementById("stage"), loadMsg = document.getElementById("load"), frames = {};
+  function newFrame(view) {
+    var f = document.createElement("iframe");
+    f.className = "frame hide"; f.title = "Corporate Development Statistics";
+    f.src = urlFor(view) + "&t=" + Date.now();
+    fit(f, view);
+    stage.appendChild(f);
+    return f;
+  }
+  function makeFrame(view) {
+    var rec = { view: view, el: null, ready: false, next: null };
+    rec.el = newFrame(view);
+    rec.el.onload = function () { waitDrawn(rec.el, function () { rec.ready = true; show(); }); };
+    return rec;
+  }
+  // shown once drawn, so the screen never shows a half built page
+  function waitDrawn(el, done) {
+    var n = 0;
+    (function poll() {
+      var ok = false;
+      try { var w = el.contentWindow; ok = !!(w && w.__cdxReady && w.document.querySelector(".cdx .hd")); } catch (e) { ok = true; }
+      if (ok || ++n > 80) { setTimeout(done, 100); return; }
+      setTimeout(poll, 200);
+    })();
+  }
+  function show() {
+    var rec = frames[VIEW];
+    for (var v in frames) frames[v].el.classList.toggle("hide", v !== VIEW || !frames[v].ready);
+    loadMsg.classList.toggle("show", !rec || !rec.ready);
+  }
+  function open() {
+    if (!frames[VIEW]) frames[VIEW] = makeFrame(VIEW);
+    show(); markBar();
+  }
+  function report(view, fn) { try { var w = frames[view] && frames[view].el.contentWindow; if (w && w[fn]) w[fn](); } catch (e) {} }
+  // switching keeps the page, dates, comparison and chart toggles
+  function switchView(v) {
+    if (v === VIEW) return;
+    report(VIEW, "__gceSave");
+    VIEW = v; open();
+    report(VIEW, "__gceSync");
+  }
+  // a fresh copy loads behind the current one, then they swap, so the screen never goes blank
+  function reload(view) {
+    var rec = frames[view]; if (!rec || rec.next) return;
+    var btn = document.getElementById("rl"); if (view === VIEW) btn.classList.add("spin");
+    report(view, "__gceSave");
+    var f = newFrame(view);
+    rec.next = f;
+    f.onload = function () {
+      waitDrawn(f, function () {
+        if (rec.next !== f) return;
+        rec.el.remove(); rec.el = f; rec.next = null; rec.ready = true;
+        btn.classList.remove("spin"); show();
+      });
+    };
+  }
+
+  // ---- site updates: every 2 minutes, see whether the CONTENT of the site's files changed (GitHub Pages restamps every
+  // file on each publish, so a file is read only when its tag moves, and only a real difference counts)
+  var VER_FILES = ["index.html", "app.html", "engine/app-script.js", "engine/app.css"], VER = {}, verBusy = false;
+  if (location.pathname.slice(-12) === "desktop.html" || location.pathname.slice(-11) === "mobile.html") VER_FILES[0] = location.pathname.split("/").pop();
+  function verOne(f) {
+    var u = function () { return f + "?v=" + Date.now(); }, old = VER[f];
+    return fetch(u(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      var tag = r.ok ? (r.headers.get("etag") || r.headers.get("last-modified") || "") : "";
+      if (!r.ok || (old && tag && old.tag === tag)) return false;
+      return fetch(u(), { cache: "no-store" }).then(function (g) {
+        if (!g.ok) return false;
+        return g.text().then(function (body) {
+          if (!body) return false;
+          VER[f] = { tag: tag, body: body };
+          return !!old && old.body !== body;
+        });
+      });
+    }).catch(function () { return false; });
+  }
+  function verCheck() {
+    if (document.hidden || verBusy) return;
+    verBusy = true;
+    Promise.all(VER_FILES.map(verOne)).then(function (ch) {
+      verBusy = false;
+      if (ch[0]) { keep(); report(VIEW, "__gceSave"); location.reload(); return; }
+      if (ch.indexOf(true) >= 0) reload(VIEW);
+    });
+  }
+
+  document.getElementById("bar").addEventListener("click", function (e) {
+    var s = e.target.closest("#sw button"); if (s) { switchView(s.getAttribute("data-v")); return; }
+    if (e.target.closest("#rl")) { reload(VIEW); return; }
+  });
+  window.addEventListener("resize", layout);
+  window.addEventListener("pagehide", function () { keep(); report(VIEW, "__gceSave"); });
+
+  // installable as an app on phones (Add to Home Screen / Install); the worker caches nothing
+  if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }
+
+  layout();
+  detectView().then(function (v) {
+    VIEW = v; layout(); open();
+    verCheck(); setInterval(verCheck, 2 * 60 * 1000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Development Statistics | Oando</title>
+<link rel="stylesheet" href="engine/app.css">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #E6E6E6; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  #host { width: 100%; height: 100%; }
+  /* no visible scroll bars; panels still scroll */
+  .cdx * { scrollbar-width: none; }
+  .cdx *::-webkit-scrollbar { width: 0; height: 0; }
+  #msg { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); font: 14px Helvetica, Arial, sans-serif; color: #5A5D80; display: none; text-align: center; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<div id="msg"></div>
+<script src="engine/app-script.js"></script>
+<script>
+(function () {
+  // The page is the CORPORATE master HTML app from Power BI ([HTML Master - Desktop] and [HTML Master - Mobile]),
+  // run here with the figures from data/series.txt and data/events.txt, which GitHub rebuilds from the web sources.
+  var q = new URLSearchParams(location.search);
+  var VIEW = q.get("view") === "mobile" ? "mobile" : "desktop", MODE = VIEW === "mobile" ? "m" : "d";
+  var TITLE = "CORPORATE DEVELOPMENT STATISTICS DASHBOARD";
+  var STATE = "__cdx" + MODE, SK = "cdx-state-" + MODE, SHARED = "cdx-shared";
+  var SHARE_KEYS = ["v", "m", "b", "f", "t", "qk", "cmp", "gr", "cm"];
+  var host = document.getElementById("host");
+
+  function today() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date(Date.now() + 3600000).toISOString().slice(0, 10); }
+  }
+  function sget(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function sput(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // ---- saved screen choices: page, sub tab, dates, comparison, chart toggles and scroll survive any reload
+  function snapshot() { var st = window[STATE]; if (st) sput(SK, st); }
+  function share() {
+    var st = window[STATE]; if (!st) return;
+    snapshot();
+    var sh = {}; SHARE_KEYS.forEach(function (k) { if (st[k] !== undefined) sh[k] = st[k]; }); sh.td = st.td;
+    sput(SHARED, sh);
+  }
+  // own choices first; the shared ones (from the other view) only when switching views or when this view has none yet
+  function restore(useShared) {
+    var td = today(), st = sget(SK), sh = sget(SHARED);
+    if (st && st.ver === 3 && st.td === td) window[STATE] = st;
+    else if (window[STATE] && window[STATE].td !== td) window[STATE] = null;
+    if (!(sh && sh.td === td)) sh = null;
+    if (sh && window[STATE] && useShared) SHARE_KEYS.forEach(function (k) { if (sh[k] !== undefined) window[STATE][k] = sh[k]; });
+    else if (sh && !window[STATE]) {
+      var n = { ver: 3, td: td, v: "ov", m: "fiscal", b: "ov", f: "2006-01-01", t: td, cal: "", cm: td.slice(0, 7), cmp: "", qk: "06", y: {} };
+      SHARE_KEYS.forEach(function (k) { if (sh[k] !== undefined) n[k] = sh[k]; });
+      window[STATE] = n;
+    }
+    if (window[STATE]) window[STATE].cal = "";
+  }
+
+  // ---- draw: the new page is built beside the old one, then the old one is removed, before the screen repaints
+  var data = null, drawnDay = "", prevResize = null;
+  function draw() {
+    var old = host.querySelector(".cdx");
+    var div = document.createElement("div");
+    div.className = "cdx " + MODE;
+    host.appendChild(div);
+    delete window[STATE + "r"];   // the app registers its resize handler once per window; let the new page register its own
+    var add = window.addEventListener, got = null;
+    window.addEventListener = function (t, f, o) { if (t === "resize") got = f; return add.call(window, t, f, o); };
+    try { window.CDX_APP(MODE, today(), TITLE, data.s, data.e); }
+    finally { window.addEventListener = add; }
+    if (got) { if (prevResize) window.removeEventListener("resize", prevResize); prevResize = got; }
+    if (old) old.remove();
+    drawnDay = today();
+  }
+
+  function txt(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.text(); }); }
+  function fetchAll() { return Promise.all([txt("data/series.txt"), txt("data/events.txt")]).then(function (r) { return { s: r[0].trim(), e: r[1].trim() }; }); }
+
+  // ---- quiet live updates: check every minute, redraw only when the figures or the Lagos date changed,
+  // and only once the viewer has stopped touching or scrolling for 2.5 seconds
+  var lastTouch = 0, busy = false, pending = null, tags = {};
+  ["pointerdown", "touchstart", "wheel", "keydown", "scroll"].forEach(function (t) { window.addEventListener(t, function () { lastTouch = Date.now(); }, { capture: true, passive: true }); });
+  function moved(u) {
+    return fetch(u + "?h=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      var tag = r.headers.get("etag") || r.headers.get("last-modified") || "";
+      var was = tags[u]; tags[u] = tag;
+      return !tag || was !== tag;
+    }).catch(function () { return true; });
+  }
+  function check() {
+    if (busy || document.hidden) return;
+    busy = true;
+    Promise.all([moved("data/series.txt"), moved("data/events.txt")]).then(function (m) {
+      var dayChanged = drawnDay && drawnDay !== today();
+      if (!m[0] && !m[1] && !dayChanged) { busy = false; return; }
+      return fetchAll().then(function (d) {
+        busy = false;
+        if (dayChanged || d.s !== data.s || d.e !== data.e) { pending = d; apply(); }
+      });
+    }).catch(function () { busy = false; });
+  }
+  function apply() {
+    if (!pending) return;
+    if (Date.now() - lastTouch < 2500) { setTimeout(apply, 800); return; }
+    snapshot(); data = pending; pending = null;
+    restore(false); draw();
+  }
+  setInterval(check, 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  setInterval(snapshot, 2000);
+  window.addEventListener("pagehide", snapshot);
+
+  // ---- the site shell calls these when the viewer switches between Desktop and Mobile, so the choices carry across
+  window.__gceSave = share;
+  window.__gceSync = function () { if (!data) return; restore(true); draw(); };
+
+  fetchAll().then(function (d) {
+    data = d;
+    ["data/series.txt", "data/events.txt"].forEach(function (u) { moved(u); });
+    restore(false); draw();
+    window.__cdxReady = true;
+  }).catch(function (e) {
+    var m = document.getElementById("msg"); m.style.display = "block"; m.textContent = "The figures could not be loaded. Please refresh.";
+  });
+})();
+</script>
+</body>
+</html>

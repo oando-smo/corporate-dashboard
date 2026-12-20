@@ -1,0 +1,96 @@
+{
+ "series": "gdpc",
+ "note": "Quarterly inputs for GDP per capita. Nominal GDP is NBS GDP at current market prices (N bn). Population is World Bank SP.POP.TOTL for the year (latest year when the year is not yet published). Rate is the CBN official rate, quarterly average of daily rates. TTM per capita (N) = last four quarters of GDP divided by the current quarter population; TTM per capita (USD) = TTM naira figure divided by the average of the four quarterly rates.",
+ "rows": [
+  {
+   "d": "2023-03-31",
+   "gdp_bn": 68200,
+   "pop": 227882945,
+   "rate": 458.19
+  },
+  {
+   "d": "2023-06-30",
+   "gdp_bn": 71490,
+   "pop": 227882945,
+   "rate": 509.46
+  },
+  {
+   "d": "2023-09-30",
+   "gdp_bn": 82850,
+   "pop": 227882945,
+   "rate": 764.66
+  },
+  {
+   "d": "2023-12-31",
+   "gdp_bn": 91480,
+   "pop": 227882945,
+   "rate": 843.17
+  },
+  {
+   "d": "2024-03-31",
+   "gdp_bn": 80930,
+   "pop": 232679478,
+   "rate": 1319.55
+  },
+  {
+   "d": "2024-06-30",
+   "gdp_bn": 85790,
+   "pop": 232679478,
+   "rate": 1383.96
+  },
+  {
+   "d": "2024-09-30",
+   "gdp_bn": 98780,
+   "pop": 232679478,
+   "rate": 1602.83
+  },
+  {
+   "d": "2024-12-31",
+   "gdp_bn": 107330,
+   "pop": 232679478,
+   "rate": 1625.26
+  },
+  {
+   "d": "2025-03-31",
+   "gdp_bn": 96100,
+   "pop": 237527782,
+   "rate": 1521.44
+  },
+  {
+   "d": "2025-06-30",
+   "gdp_bn": 102450,
+   "pop": 237527782,
+   "rate": 1573.52
+  },
+  {
+   "d": "2025-09-30",
+   "gdp_bn": 116950,
+   "pop": 237527782,
+   "rate": 1513.26
+  },
+  {
+   "d": "2025-12-31",
+   "gdp_bn": 126030,
+   "pop": 237527782,
+   "rate": 1434.5
+  },
+  {
+   "d": "2026-03-31",
+   "gdp_bn": 113190,
+   "pop": 237527782,
+   "rate": 1373.52
+  },
+  {
+   "d": "2026-06-30",
+   "gdp_bn": 121255.54,
+   "pop": 237527782,
+   "rate": 1365.95
+  },
+  {
+   "d": "2026-09-30",
+   "gdp_bn": 137324.89,
+   "pop": 237527782,
+   "rate": 1351.46
+  }
+ ]
+}
