@@ -22,9 +22,9 @@ Sources (every one is fetched on its own; a source that fails keeps the rows sav
   unemp      World Bank SL.UEM.TOTL.ZS (annual %)
   gdpg       NBS GDP report workbook (microdata catalog 147), real GDP growth, added to the history in data/seed
   gdpc       NBS nominal GDP at market prices, World Bank population, CBN official rate; TTM GDP per capita in USD
-  theft      data/seed/theft.json (no publisher issues a crude theft series; kept by hand from NUPRC and NEITI)
+  theft      NUPRC's full year crude oil theft or losses figure, read from Nairametrics and BusinessDay headlines that
+             report it (WordPress API search), added to the history in data/seed; NUPRC's own site has no data feed
   powG       NERC Operational Performance Factsheets, average hourly generation (MW), added to the history in data/seed
-  powT       data/seed/powT.json (NERC quarterly reports; not drawn on the pages)
   faac       Federal Ministry of Information FAAC releases (WordPress API), total shared (N bn)
   faacG      same releases, gross revenue (N bn)
   events     data/events/archive.json plus the live news feeds the model reads, with the model's tagging rules
@@ -43,9 +43,9 @@ TODAY = datetime.now(LAGOS).date()
 STATUS = {}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MON3 = [m[:3] for m in MONTHS]
-ORDER = ["brent", "gprod", "gcons", "ngx", "nig", "res", "inf", "gdpg", "gdpc", "fx", "unemp", "theft", "powG", "powT", "faac", "faacG"]
+ORDER = ["brent", "gprod", "gcons", "ngx", "nig", "res", "inf", "gdpg", "gdpc", "fx", "unemp", "theft", "powG", "faac", "faacG"]
 FMT = {"brent": 2, "gprod": 4, "gcons": 4, "ngx": 2, "nig": 4, "res": 4, "inf": 4, "gdpg": 4, "gdpc": 2, "fx": 2,
-       "unemp": 4, "theft": 4, "powG": 2, "powT": 2, "faac": 3, "faacG": 3}
+       "unemp": 4, "theft": 4, "powG": 2, "faac": 3, "faacG": 3}
 
 
 # ---------------------------------------------------------------- helpers
@@ -475,6 +475,44 @@ def s_powg():
         return seed("powG")["rows"]
 
 
+def s_theft():
+    """NUPRC publishes one full year figure for crude oil theft and losses (million barrels), in its annual report and
+    press releases, but its website has no data feed. Nairametrics and BusinessDay report it in their headlines, e.g.
+    "Nigeria records 3.33 million barrels of crude oil theft in 2025 - NUPRC". Only a headline that names NUPRC, gives a
+    figure in million barrels and names one finished year is used; part year figures (months, quarters, half year,
+    year to date) are skipped. A year already held is never changed."""
+    q = "search={}&search_columns=post_title&per_page=100&orderby=date&order=desc&_fields=date,link,title"
+    found = {}
+    try:
+        for host in ("https://nairametrics.com", "https://businessday.ng"):
+            for term in ("crude%20oil%20theft", "crude%20oil%20losses", "oil%20theft%20NUPRC"):
+                try:
+                    posts = jget(host + "/wp-json/wp/v2/posts?" + q.format(term), timeout=45, tries=2)
+                except Exception:
+                    continue
+                for p in posts:
+                    h = tidy((p.get("title") or {}).get("rendered"), ENTS) or ""
+                    hl = h.lower()
+                    if "nuprc" not in hl:
+                        continue
+                    if re.search(r"(?i)\b(%s|quarter|q[1-4]|half|h1|h2|year.to.date|ytd|months?|daily|per day|bpd|b/d)\b" % "|".join(MONTHS), h):
+                        continue
+                    m = re.search(r"(?i)(\d+(?:\.\d+)?)\s*(?:million|m)\s+barrels\b.*?\b(?:theft|losses|lost|stolen)\b.*?\bin\s+(20\d\d)\b", h) or \
+                        re.search(r"(?i)\b(?:theft|losses|lost|stolen)\b.*?(\d+(?:\.\d+)?)\s*(?:million|m)\s+barrels\b.*?\bin\s+(20\d\d)\b", h)
+                    if not m:
+                        continue
+                    yr = int(m.group(2))
+                    pub = p.get("date", "")[:4]
+                    if yr >= TODAY.year or (pub and int(pub) <= yr):
+                        continue  # the year must be over before the figure is published
+                    found.setdefault(yr, (num(m.group(1)), p.get("link")))
+        rows = [("%d-12-31" % y, v) for y, (v, link) in sorted(found.items()) if v is not None]
+        return add_rows("theft", rows, "NUPRC annual figure via press headlines")
+    except Exception as e:
+        STATUS["theft"] = "failed (%s), kept saved rows" % str(e)[:120]
+        return seed("theft")["rows"]
+
+
 AMT = r"(?:N|\u20a6|NGN)\s?([\d,]+(?:\.\d+)?)\s*(trillion|billion|tn|bn)"
 
 
@@ -839,11 +877,8 @@ def main():
         series[k] = live_series(k)
     series["gdpg"] = s_gdpg()
     series["gdpc"] = s_gdpc(series["fx"])
-    series["theft"] = seed("theft")["rows"]
-    STATUS["theft"] = "seed (NUPRC and NEITI annual figures, kept by hand)"
+    series["theft"] = s_theft()
     series["powG"] = s_powg()
-    series["powT"] = seed("powT")["rows"]
-    STATUS["powT"] = "seed (NERC quarterly reports, not drawn on the pages)"
     series["faac"], series["faacG"] = s_faac()
     text = "~".join(k + ":" + ";".join(d + "," + v for d, v in series[k]) for k in ORDER)
     events = build_events()
