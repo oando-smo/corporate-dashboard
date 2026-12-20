@@ -27,7 +27,8 @@ Sources (every one is fetched on its own; a source that fails keeps the rows sav
   powT       data/seed/powT.json (NERC quarterly reports; not drawn on the pages)
   faac       Federal Ministry of Information FAAC releases (WordPress API), total shared (N bn)
   faacG      same releases, gross revenue (N bn)
-  events     data/events/archive.json plus the live news feeds the model reads, with the model's tagging rules;
+  events     data/events/archive.json plus the live news feeds the model reads, with the model's tagging rules
+             (Rigzone and World Oil added 20 Dec 2026 because eia.gov refuses GitHub);
              new events are added to the archive so nothing ages out.
 """
 import html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
@@ -677,6 +678,19 @@ def rss_items(text, ents, iso=False):
     return items
 
 
+def dated_by_link(items):
+    out = []
+    for d, head, link in items:
+        m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", link or "")
+        if d is None and m:
+            try:
+                d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                d = None
+        out.append((d, head, link))
+    return out
+
+
 def wp_items(url):
     posts = jget(url, timeout=45, tries=2)
     items = []
@@ -725,6 +739,12 @@ def fetch_events():
                                  "Central Bank of Nigeria", NIGERIA_TAGS, TAGMAP_G, STOP_G, cutoff))
     run("OilPrice", lambda: make_rows(rss_items(get("https://oilprice.com/rss/main", tries=2, timeout=45), ENTS_GLOBAL),
                                       "OilPrice.com", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
+    # eia.gov refuses GitHub's machines (HTTP 403), so two more global oil news feeds stand in for EIA Today in Energy
+    # (added 20 Dec 2026, same global rules). World Oil's feed has no dates, so the date is read from the link.
+    run("Rigzone", lambda: make_rows(rss_items(get("https://www.rigzone.com/news/rss/rigzone_latest.aspx", tries=2, timeout=45), ENTS_GLOBAL),
+                                     "Rigzone", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
+    run("WorldOil", lambda: make_rows(dated_by_link(rss_items(get("https://www.worldoil.com/rss?feed=news", tries=2, timeout=45), ENTS_GLOBAL)),
+                                      "World Oil", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
     # second partition: Nigerian feeds
     ng = []
 
