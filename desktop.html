@@ -118,12 +118,13 @@
   var VIEW = "desktop";
   function keep() { var v = JSON.stringify({ view: VIEW, ua: UAMODE, at: Date.now() }); put("sessionStorage", KEY + "-keep", v); put("localStorage", KEY + "-keep", v); }
 
-  // ---- screen shape: the desktop page is always 16:9, the shape of the Power BI page (1280 x 720 in the app's own units),
-  // scaled to fit and centred on grey, so text and layout match Power BI on any screen. Mobile is no wider than 9:16.
+  // ---- screen shape: the desktop page fills the screen between 16:10 and 21:9 and sits centred on grey outside that.
+  // Its text size follows the height, as on the 1280 x 720 Power BI page, and the page widens instead of the text growing
+  // (see the Dn edit in scripts/site_edits.py), so cards and charts redraw wider and nothing is stretched. Mobile is no wider than 9:16.
   function fit(f, view) {
     var W = stage.clientWidth, H = stage.clientHeight, w, h;
     if (view === "mobile") { w = Math.min(W, Math.round(H * 9 / 16)); h = H; }
-    else { w = Math.min(W, Math.round(H * 16 / 9)); h = Math.round(w * 9 / 16); }
+    else { w = Math.min(W, Math.round(H * 21 / 9)); h = Math.min(H, Math.round(w * 10 / 16)); }
     f.style.width = w + "px"; f.style.height = h + "px";
     f.style.left = Math.round((W - w) / 2) + "px"; f.style.top = Math.round((H - h) / 2) + "px";
     f.classList.toggle("boxed", w < W - 1 || h < H - 1);

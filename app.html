@@ -11,6 +11,8 @@
   /* no visible scroll bars; panels still scroll */
   .cdx * { scrollbar-width: none; }
   .cdx *::-webkit-scrollbar { width: 0; height: 0; }
+  /* the desktop title keeps its Power BI place (left 560 of a 1252 wide header row) when the page widens */
+  .cdx.d .ttl { left: calc((100% - 360px) * 0.6278); }
   #msg { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%); font: 14px Helvetica, Arial, sans-serif; color: #5A5D80; display: none; text-align: center; }
 </style>
 </head>

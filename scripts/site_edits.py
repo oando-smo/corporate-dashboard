@@ -9,6 +9,11 @@ EDITS = [
     ("'OPEC · average daily consumption, mmbpd'", "'EIA STEO · average daily consumption, mmbpd'", 2),
     ("src:'NERC via the corporate workbook'", "src:'NERC Operational Performance Factsheets'", 1),
     ("src:'FAAC communiqués (OAGF, Ministry of Finance) via the corporate workbook'", "src:'FAAC communiqués, Federal Ministry of Information'", 1),
+    # Desktop page widens with the screen (the shell keeps it between 16:10 and 21:9): the text size follows the frame
+    # height as on the 1280 x 720 Power BI page, and the page is as many units wide as the frame allows, so cards and
+    # charts redraw wider instead of the text growing. Mobile is unchanged.
+    ("function Dn(){var n=(l.innerWidth||c)/c;o.style.zoom=n,o.style.height=(l.innerHeight||u*n)/n+'px',",
+     "function Dn(){var n=s?(l.innerWidth||c)/c:Math.min((l.innerWidth||c)/c,(l.innerHeight||u)/u);o.style.zoom=n,s||(o.style.width=Math.max(c,(l.innerWidth||c*n)/n)+'px'),o.style.height=(l.innerHeight||u*n)/n+'px',", 1),
 ]
 s = open(P, encoding="utf-8").read()
 for a, b, n in EDITS:
