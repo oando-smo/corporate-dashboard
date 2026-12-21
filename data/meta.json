@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21T15:26:41Z",
+ "asof": "2026-12-21T16:04:20Z",
  "status": {
   "brent": "ok, 3260 rows to 2026-12-21",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -8,7 +8,7 @@
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-18",
   "inf": "ok, 287 rows to 2026-11-01",
-  "fx": "ok, 976 rows to 2026-12-18",
+  "fx": "ok, 977 rows to 2026-12-21",
   "unemp": "ok, 35 rows to 2025-01-01",
   "gdpg": "ok, NBS workbook 1442, nothing new",
   "gdpc": "ok, nothing new",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "1054 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 1, WorldOil 0, NM1 2, NM2 8, NM3 9, NM4 8, PT1 1, PT2 3, NGX 3, NA1 1, HT1 0, UnempNM 43; failed: BD1 (HTTP 500), BD2 (HTTP 500), BD3 (HTTP 500), UnempBD (HTTP 500)"
+  "events": "1054 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 1, WorldOil 0, NM1 2, NM2 8, NM3 9, NM4 8, PT1 1, PT2 3, NGX 3, NA1 1, HT1 0, UnempNM 43; failed: BD1 (HTTP 502), BD2 (TimeoutError: The read operation timed out), BD3 (TimeoutError: The read operation timed out), UnempBD (HTTP 502)"
  }
 }
