@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22T19:19:59Z",
+ "asof": "2026-12-22T19:20:47Z",
  "status": {
   "brent": "ok, 3261 rows to 2026-12-22",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "1093 rows, 1 new; feeds ok: EIA 3, CBN 5, OilPrice 3, Rigzone 5, WorldOil 0, NM1 6, NM2 8, NM3 11, NM4 8, BD1 5, BD2 28, BD3 31, PT1 0, PT2 2, NGX 3, NA1 0, HT1 0, UnempNM 43, UnempBD 46"
+  "events": "1093 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 3, Rigzone 5, WorldOil 0, NM1 6, NM2 8, NM3 11, NM4 8, BD1 5, BD2 28, BD3 31, PT1 0, PT2 2, NGX 3, NA1 0, HT1 0, UnempNM 43, UnempBD 46"
  }
 }
