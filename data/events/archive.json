@@ -54,6 +54,24 @@
 "r": 3
 },
 {
+"s": "2026-12-23",
+"e": "2026-12-23",
+"g": "|FX|",
+"c": "naira depreciates to N1,403/$ as currency loses N21 in December",
+"u": "https://nairametrics.com/2026/12/23/naira-depreciates-to-n1403-as-currency-loses-n21-in-december/",
+"src": "Nairametrics",
+"r": 3
+},
+{
+"s": "2026-12-23",
+"e": "2026-12-23",
+"g": "|Budget|",
+"c": "abia Assembly passes N1.2 Trillion 2027 budget, bars 13 MDAs from spending",
+"u": "https://nairametrics.com/2026/12/23/abia-assembly-passes-n1-2-trillion-2027-budget-bars-13-mdas-from-spending/",
+"src": "Nairametrics",
+"r": 3
+},
+{
 "s": "2026-12-22",
 "e": "2026-12-22",
 "g": "|FX|",
@@ -384,6 +402,15 @@
 "c": "tinubu to present 2027 budget to National Assembly December 29",
 "u": "https://businessday.ng/news-2/article/tinubu-to-present-2027-budget-to-national-assembly-december-29/",
 "src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-22",
+"e": "2026-12-22",
+"g": "|Brent|",
+"c": "oil Prices Fall as Trump Signals No Immediate Strikes on Iran",
+"u": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Fall-as-Trump-Signals-No-Immediate-Strikes-on-Iran.html",
+"src": "OilPrice.com",
 "r": 3
 },
 {
