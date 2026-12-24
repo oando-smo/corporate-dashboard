@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-24T13:33:42Z",
+ "asof": "2026-12-24T15:04:57Z",
  "status": {
-  "brent": "kept saved rows (source returned 3262 rows, last 2026-12-23)",
+  "brent": "ok, 3263 rows to 2026-12-24",
   "gprod": "ok, 59 rows to 2026-11-01",
   "gcons": "ok, 59 rows to 2026-11-01",
   "ngx": "ok, 4442 rows to 2026-12-23",
