@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-24T20:43:40Z",
+ "asof": "2026-12-25T01:50:04Z",
  "status": {
   "brent": "ok, 3263 rows to 2026-12-24",
   "gprod": "ok, 59 rows to 2026-11-01",
   "gcons": "ok, 59 rows to 2026-11-01",
-  "ngx": "ok, 4442 rows to 2026-12-23",
+  "ngx": "ok, 4443 rows to 2026-12-24",
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-23",
   "inf": "ok, 287 rows to 2026-11-01",
