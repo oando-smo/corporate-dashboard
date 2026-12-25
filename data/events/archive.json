@@ -54,6 +54,33 @@
 "r": 3
 },
 {
+"s": "2026-12-25",
+"e": "2026-12-25",
+"g": "|FX|",
+"c": "MAN projects naira at N1,380–N1,420/$ in 2027, warns of slide to N1,600/$",
+"u": "https://nairametrics.com/2026/12/25/man-projects-naira-at-n1380-n1420-in-2027-warns-of-slide-to-n1600/",
+"src": "Nairametrics",
+"r": 3
+},
+{
+"s": "2026-12-25",
+"e": "2026-12-25",
+"g": "|FX|",
+"c": "naira records strongest Christmas Eve appreciation in three years, closes at N1,396.50/$",
+"u": "https://nairametrics.com/2026/12/25/naira-records-strongest-christmas-eve-appreciation-in-three-years-closes-at-n1396-50/",
+"src": "Nairametrics",
+"r": 3
+},
+{
+"s": "2026-12-25",
+"e": "2026-12-25",
+"g": "|NigeriaProduction|",
+"c": "spain overtakes France as Nigeria’s top crude buyer",
+"u": "https://businessday.ng/pro/article/spain-overtakes-france-as-nigerias-top-crude-buyer/",
+"src": "BusinessDay",
+"r": 3
+},
+{
 "s": "2026-12-24",
 "e": "2026-12-24",
 "g": "|Budget|",
@@ -185,6 +212,15 @@
 "g": "|Inflation|",
 "c": "election spending threatens to reverse Nigeria’s inflation gains in 2027",
 "u": "https://businessday.ng/business-economy/article/election-spending-threatens-to-reverse-nigerias-inflation-gains-in-2027/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-24",
+"e": "2026-12-24",
+"g": "|Inflation|",
+"c": "election spending threatens to reverse Nigeria’s inflation gains in 2027",
+"u": "https://businessday.ng/pro/article/election-spending-threatens-to-reverse-nigerias-inflation-gains-in-2027/",
 "src": "BusinessDay",
 "r": 3
 },
