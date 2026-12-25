@@ -7,7 +7,7 @@
   "ngx": "ok, 4443 rows to 2026-12-24",
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-23",
-  "inf": "failed (HTTP 500), kept saved rows",
+  "inf": "ok, 287 rows to 2026-11-01",
   "fx": "ok, 980 rows to 2026-12-24",
   "unemp": "ok, 35 rows to 2025-01-01",
   "gdpg": "ok, NBS workbook 1442, nothing new",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "1169 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 0, WorldOil 0, NM1 7, NM2 10, NM3 13, NM4 8, BD1 9, BD2 26, BD3 28, PT1 1, PT2 2, NGX 2, NA1 0, HT1 1, UnempNM 43; failed: UnempBD (HTTP 403)"
+  "events": "1169 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 0, WorldOil 0, NM1 7, NM2 10, NM3 13, NM4 8, BD1 9, BD2 26, BD3 28, PT1 1, PT2 2, NGX 2, NA1 0, HT1 0, UnempNM 43; failed: UnempBD (HTTP 403)"
  }
 }
