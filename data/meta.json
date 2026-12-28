@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28T08:04:14Z",
+ "asof": "2026-12-28T08:46:26Z",
  "status": {
   "brent": "ok, 3264 rows to 2026-12-28",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -10,12 +10,12 @@
   "inf": "ok, 287 rows to 2026-11-01",
   "fx": "ok, 980 rows to 2026-12-24",
   "unemp": "ok, 35 rows to 2025-01-01",
-  "gdpg": "ok, NBS workbook 1442, nothing new",
-  "gdpc": "ok, nothing new",
+  "gdpg": "failed (URLError: <urlopen error _ssl.c:994: The handshake operation timed out>), kept saved rows",
+  "gdpc": "failed (URLError: <urlopen error _ssl.c:994: The handshake operation timed out>), kept saved rows",
   "theft": "ok, NUPRC annual figure via press headlines, nothing new",
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "1189 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 0, WorldOil 0, NM1 2, NM2 12, NM3 10, NM4 7, BD1 7, BD2 26, BD3 28, PT1 3, PT2 0, NGX 2, NA1 0, HT1 0, UnempNM 43; failed: UnempBD (HTTP 403)"
+  "events": "1189 rows, 0 new; feeds ok: EIA 3, CBN 5, OilPrice 1, Rigzone 0, WorldOil 0, NM1 2, NM2 12, NM3 9, NM4 7, BD1 7, BD2 26, BD3 28, PT1 3, PT2 0, NGX 2, NA1 0, HT1 0, UnempNM 43; failed: UnempBD (HTTP 403)"
  }
 }
