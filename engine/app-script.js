@@ -181,7 +181,8 @@ function Ny() {
   var th = L(v.theft || []);
   if (th.length) {
     var u = th[th.length - 1], g = th[th.length - 2], top = u; th.forEach(function (x) { if (x.v > top.v) top = x; });
-    A += ' Crude oil theft and losses were ' + I(u.v, 1) + ' million barrels in ' + u.d.slice(0, 4) + (g ? ', against ' + I(g.v, 1) + ' million in ' + g.d.slice(0, 4) : '') + (top !== u && top !== g ? ' and a high of ' + I(top.v, 0) + ' million in ' + top.d.slice(0, 4) : '') + '.';
+    var td = function (z) { return I(z, z < 10 ? 2 : 1); };
+    A += ' Crude oil theft and losses were ' + td(u.v) + ' million barrels in ' + u.d.slice(0, 4) + (g ? ', against ' + td(g.v) + ' million in ' + g.d.slice(0, 4) : '') + (top !== u && top !== g ? ' and a high of ' + I(top.v, 0) + ' million in ' + top.d.slice(0, 4) : '') + '.';
   }
   return head + "<p class='nt'>" + A + "</p><div class='ft'>" + N('NUPRC monthly production and yearly theft figures · ' + q[0].d.slice(0, 4) + ' to ' + yr + ' · ' + q.length + ' years') + '</div>';
 }

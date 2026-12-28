@@ -1,6 +1,6 @@
 {
  "series": "theft",
- "note": "Crude oil theft and losses, million barrels a year, dated 31 Dec. No publisher issues a machine readable series (NUPRC and NEITI give one off annual figures), so this history is kept here by hand. Taken from the CORPORATE model on 20 Dec 2026.",
+ "note": "Crude oil theft and losses, million barrels a year, dated 31 Dec. No publisher issues a machine readable series (NUPRC and NEITI give one off annual figures), so this history is kept here by hand. Taken from the CORPORATE model on 20 Dec 2026. 2025 changed from 3.5 to 3.33 on 28 Dec 2026, the figure in the NUPRC 2025 annual report (Nairametrics, 5 Nov 2026).",
  "rows": [
   [
    "2009-12-31",
@@ -68,7 +68,7 @@
   ],
   [
    "2025-12-31",
-   "3.5"
+   "3.33"
   ]
  ]
 }
