@@ -27,13 +27,15 @@ Sources (every one is fetched on its own; a source that fails keeps the rows sav
   powG       NERC Operational Performance Factsheets, average hourly generation (MW), added to the history in data/seed
   faac       Federal Ministry of Information FAAC releases (WordPress API), total shared (N bn)
   faacG      same releases, gross revenue (N bn)
-  events     data/events/archive.json plus the live news feeds the model reads, with the model's tagging rules
-             (Rigzone and World Oil added 20 Dec 2026 because eia.gov refuses GitHub);
-             new events are added to the archive so nothing ages out.
+  events     data/events/archive.json plus the news sites in FEEDS below; news_rules.py decides what each headline is about,
+             its category and its score, and joins the same story from several publishers. New headlines are added to the
+             archive so nothing ages out. data/events/notes.json holds hand written, sourced notes for turning points.
 """
-import html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import html, io, json, os, re, time, urllib.error, urllib.parse, urllib.request, zipfile
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
+
+import news_rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, "data", *p)
@@ -52,11 +54,11 @@ FMT = {"brent": 2, "gprod": 4, "gcons": 4, "ngx": 2, "nig": 4, "res": 4, "inf": 
 
 
 # ---------------------------------------------------------------- helpers
-def get(url, tries=3, accept="*/*", timeout=60, binary=False):
+def get(url, tries=3, accept="*/*", timeout=60, binary=False, ua=None):
     last = None
     for i in range(tries):
-        ua = SITE_UA if "eia.gov/" in url else UA
-        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": accept})
+        name = ua or (SITE_UA if "eia.gov/" in url else UA)
+        req = urllib.request.Request(url, headers={"User-Agent": name, "Accept": accept})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 b = r.read()
@@ -574,7 +576,6 @@ ENTS = [("<![CDATA[", ""), ("]]>", ""), ("&amp;", "&"), ("&#038;", "&"), ("&#39;
         ("&#8217;", "'"), ("&#8216;", "'"), ("&rsquo;", "'"), ("&lsquo;", "'"), ("&quot;", '"'), ("&#8220;", '"'), ("&#8221;", '"'),
         ("&#8211;", "-"), ("&#8212;", "-"), ("&ndash;", "-"), ("&mdash;", "-"), ("&nbsp;", " "), ("&#160;", " "),
         ("\u00a0", " "), ("\u202f", " "), ("&#8230;", "..."), ("&hellip;", "...")]
-ENTS_GLOBAL = [("<![CDATA[", ""), ("]]>", ""), ("&amp;", "&"), ("&#39;", "'"), ("&quot;", '"')]
 
 
 def tidy(t, ents):
@@ -585,271 +586,160 @@ def tidy(t, ents):
     return t.strip()
 
 
-def between(s, a, b):
-    i = s.find(a)
-    if i < 0:
-        return ""
-    i += len(a)
-    j = s.find(b, i)
-    return s[i:] if j < 0 else s[i:j]
+# What a headline is about, whether it is shown, its category and score all come from news_rules.py.
+SKIP_URLS = {"https://nairametrics.com/2020/03/20/devaluation-is-here-as-cbn-sells-dollars-at-n380-usd/",
+             "https://www.vanguardngr.com/2017/09/nigeria-exits-recession-economy-grows-0-6-q2-data/",
+             "https://nairametrics.com/2017/04/22/cbns-new-fx-window-for-investors-and-exporters-explained/",
+             "https://en.wikipedia.org/wiki/Occupy_Nigeria"}
+WP = "/wp-json/wp/v2/posts?%sper_page=100&orderby=date&order=desc&_fields=date,link,title"
+
+# name in meta.json, address, publisher shown on the page, kind (rss, atom10 = CBN's dates, wp = WordPress API)
+FEEDS = [
+    # world oil market
+    ("EIA", "https://www.eia.gov/rss/todayinenergy.xml", "EIA Today in Energy", "rss"),
+    ("EIApress", "https://www.eia.gov/rss/press_rss.xml", "US Energy Information Administration", "rss"),
+    ("OilPrice", "https://oilprice.com/rss/main", "OilPrice.com", "rss"),
+    ("Rigzone", "https://www.rigzone.com/news/rss/rigzone_latest.aspx", "Rigzone", "rss"),
+    ("WorldOil", "https://www.worldoil.com/rss?feed=news", "World Oil", "rss"),
+    ("OGJ", "https://www.ogj.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22general-interest%22%7D", "Oil & Gas Journal", "rss"),
+    ("Hellenic", "https://www.hellenicshippingnews.com/category/oil-energy/oil-companies-news/feed/", "Hellenic Shipping News", "rss"),
+    ("BOE", "https://boereport.com/feed/", "BOE Report", "rss"),
+    ("GuardianUK", "https://www.theguardian.com/business/oil/rss", "The Guardian (UK)", "rss"),
+    ("gCaptain", "https://gcaptain.com/feed/", "gCaptain", "rss"),
+    ("Investing", "https://www.investing.com/rss/news_11.rss", "Investing.com", "rss"),
+    # Nigeria: institutions and national business press
+    ("CBN", "https://www.cbn.gov.ng/api/rssfeed/newsfeed", "Central Bank of Nigeria", "atom10"),
+    ("NGX", "https://ngxgroup.com/feed/", "NGX Group", "rss"),
+    ("NM1", "https://nairametrics.com/feed/", "Nairametrics", "rss"),
+    ("NM2", "https://nairametrics.com/category/economy/feed/", "Nairametrics", "rss"),
+    ("NM3", "https://nairametrics.com/category/market-news/feed/", "Nairametrics", "rss"),
+    ("NM4", "https://nairametrics.com/category/energy/feed/", "Nairametrics", "rss"),
+    ("BD1", "https://businessday.ng" + WP % "", "BusinessDay", "wp"),
+    ("BD2", "https://businessday.ng" + WP % "categories=1023&", "BusinessDay", "wp"),
+    ("BD3", "https://businessday.ng" + WP % "categories=229502&", "BusinessDay", "wp"),
+    ("BD4", "https://businessday.ng" + WP % "categories=1045&", "BusinessDay", "wp"),
+    ("PT1", "https://www.premiumtimesng.com/feed", "Premium Times", "rss"),
+    ("PT2", "https://www.premiumtimesng.com/category/business/feed", "Premium Times", "rss"),
+    ("ThisDay", "https://www.thisdaylive.com/feed/", "ThisDay", "rss"),
+    ("Punch", "https://punchng.com/topics/business/feed/", "Punch", "rss"),
+    ("Vanguard", "https://www.vanguardngr.com/category/business/feed/", "Vanguard", "rss"),
+    ("DailyTrust", "https://dailytrust.com/feed/", "Daily Trust", "rss"),
+    ("Tribune", "https://tribuneonlineng.com/category/business/feed/", "Tribune Online", "rss"),
+    ("NAN", "https://nannews.ng/category/economy/feed/", "News Agency of Nigeria", "rss"),
+    ("BizPost", "https://businesspost.ng/feed/", "Business Post", "rss"),
+    ("Whistler", "https://thewhistler.ng/category/business/feed/", "The Whistler", "rss"),
+    ("DailyPost", "https://dailypost.ng/category/business/feed/", "Daily Post", "rss"),
+    ("InvKing", "https://investorsking.com/feed/", "Investors King", "rss"),
+    ("MktForces", "https://dmarketforces.com/feed/", "MarketForces Africa", "rss"),
+    ("NatAccord", "https://nationalaccordnewspaper.com/feed/", "National Accord", "rss"),
+    # Nigeria: oil, gas and power trade press
+    ("AfrOilGas", "https://africaoilgasreport.com/feed/", "Africa Oil+Gas Report", "rss"),
+    ("Majorwaves", "https://majorwavesenergyreport.com/feed/", "Majorwaves Energy Report", "rss"),
+    ("EnergyFocus", "https://energyfocusreport.com/feed/", "Energy Focus Report", "rss"),
+    ("SweetCrude", "https://sweetcrudereports.com/feed/", "SweetCrude Reports", "rss"),
+    # collections, used only when no publisher above carried the story
+    ("AllAfrica", "https://allafrica.com/tools/headlines/rdf/petroleum/headlines.rdf", "AllAfrica", "rss"),
+    ("HeadTopics", "https://ng.headtopics.com/rss", "Head Topics Nigeria", "rss"),
+    # jobs stories are rare, so the publisher is asked for every headline on unemployment since 2021
+    ("Unemp", "https://nairametrics.com" + WP % "search=unemployment&search_columns=post_title&after=2021-01-01T00:00:00&", "Nairametrics", "wp"),
+]
 
 
-def has_any(h, words):
-    return any(w in h for w in words)
-
-
-TAGMAP_G = [("Brent", ["brent", "oil price", "crude price", "crude oil", "opec", "oil market", "crude", "barrel", "wti"], []),
-            ("GlobalProduction", ["production", "output", "supply", "rig count", "drilling", "refinery", "refining"], ["oil", "crude", "petroleum", "opec", "barrel"]),
-            ("GlobalConsumption", ["demand", "consumption"], ["oil", "crude", "petroleum", "fuel", "gasoline", "diesel"]),
-            ("FX", ["exchange rate", "naira", "foreign exchange", "forex", "nfem", "devaluation"], []),
-            ("Inflation", ["inflation", "consumer price", "cpi"], []),
-            ("Reserves", ["external reserve", "foreign reserve", "gross reserve"], []),
-            ("Subsidy", ["subsidy", "petrol price", "fuel price", "pms price"], []),
-            ("OilTheft", ["oil theft", "crude theft", "pipeline vandal", "illegal refin"], []),
-            ("GDP", ["gdp", "gross domestic", "economic growth", "recession"], []),
-            ("Unemployment", ["unemployment", "jobless", "labour force", "labor force"], []),
-            ("Power", ["electricity", "power sector", "power grid", "national grid", "megawatt", "discos", "gencos", "transmission company"], []),
-            ("NGX", ["ngx", "nigerian exchange group", "all-share", "stock market", "equities"], [])]
-GLOBAL_TAGS = ["Brent", "GlobalProduction", "GlobalConsumption"]
-NIGERIA_TAGS = ["Brent", "FX", "Inflation", "Reserves", "Subsidy", "OilTheft", "GDP", "Unemployment", "Power", "NGX"]
-STOP_G = ["seminar", "workshop", "help desk", "vacancy", "vacancies", "recruitment", "tender", "invitation", "expression of interest",
-          "obituary", "condolence", "congratulat", "anniversary", "essay competition", "quiz", "sensitization", "sensitisation",
-          "campaign", "training", "webinar", "conference", "award", "appointment of", "retirement of", "burial", "memorial",
-          "sponsorship", "exhibition", "internship", "scholarship", "clean naira", "competition", "courtesy visit", "valedictory",
-          "commissioning of", "donation", "corporate social", "procurement", "prequalification", "staff", "job ",
-          "expectations survey", "survey report", "guidance on", "guidelines", "circular", "exposure draft", "framework for",
-          "edition", "manual", "re:", "participation of", "inspection agent", "pre-shipment", "pre- shipment", "licensed bdc"]
-UP_G = ["rise", "rises", "rose", "rising", "increase", "higher", "surge", "jump", "climb", "gains", "gained", "grew", "growth", "record high", "rebound", "boost"]
-DOWN_G = ["fall", "falls", "fell", "declin", "drop", "lower", "slump", "plunge", "cut", "shrink", "record low", "weaken"]
-
-UNEMP_NIG = ["nigeria", "nigerian", "nbs", "fg ", "tinubu", "nysc", "3mtt", "neca", "lagos", "abuja"]
-UNEMP_FOREIGN = ["south africa", "egypt", "canada", "ghana", "kenya", " ilo", "global ", "europe", "america", "us stocks", "jobless claims",
-                 "ecowas", "west africa", "sub-saharan", "china", "india", "uk ", "britain"]
-TAGMAP_N = [("Brent", ["brent", "oil price", "crude price", "crude oil", "opec", "oil market", "barrel", "wti"], []),
-            ("GlobalProduction", ["production", "output", "supply", "rig count", "drilling", "refinery", "refining"], ["oil", "crude", "petroleum", "opec", "barrel"]),
-            ("GlobalConsumption", ["demand", "consumption", "consume", "appetite"], ["oil", "crude", "petroleum", "fuel", "gasoline", "diesel", "jet fuel", "lng", "gas"]),
-            ("FX", ["exchange rate", "naira", "foreign exchange", "forex", "nfem", "devaluation"], []),
-            ("Inflation", ["inflation", "consumer price", "cpi", "cost of living", "disinflation", "food prices"], []),
-            ("Reserves", ["external reserve", "foreign reserve", "gross reserve", "fx reserve", "import cover"], []),
-            ("Subsidy", ["subsidy", "petrol price", "fuel price", "pms price", "petrol prices"], []),
-            ("OilTheft", ["oil theft", "crude theft", "pipeline vandal", "illegal refin"], []),
-            ("GDP", ["gdp", "gross domestic", "economic growth", "recession", "per capita"], []),
-            ("Unemployment", ["unemployment", "underemployment", "jobless", "labour force", "labor force", "job losses", "job creation"], UNEMP_NIG),
-            ("Power", ["electricity", "power sector", "power grid", "national grid", "megawatt", "discos", "gencos", "transmission company"], []),
-            ("NGX", ["ngx", "nigerian exchange", "all-share", "stock market", "equities", "bourse", "market cap", "stock pick", "capital market"], []),
-            ("Budget", ["budget", "appropriation act", "appropriation bill", "faac", "federation account", "fiscal deficit", "government revenue",
-                        "federal revenue", "public expenditure", "capital expenditure", "recurrent expenditure", "debt service", "borrowing plan",
-                        "mtef", "revenue target", "fiscal outlook", "deficit financing", "tax revenue", "oil revenue", "non-oil revenue",
-                        "public debt", "derivation fund"], [])]
-ALLOWED_N = [t[0] for t in TAGMAP_N]
-STOP_N = ["seminar", "workshop", "help desk", "vacancy", "vacancies", "recruitment", "tender", "invitation", "expression of interest",
-          "obituary", "condolence", "congratulat", "anniversary", "essay competition", "quiz", "sensitization", "sensitisation",
-          "campaign", "training", "webinar", "conference", "award", "appointment of", "retirement of", "burial", "memorial",
-          "sponsorship", "exhibition", "internship", "scholarship", "competition", "courtesy visit", "valedictory", "donation",
-          "corporate social", "procurement", "prequalification", "bbnaija", "big brother", "horoscope", "fixtures", "premier league",
-          "super eagles", "nollywood", "celebrity", "wedding", "funeral", "opinion:", "editorial:", "exposure draft", "guidelines",
-          "circular", "proposed amendment", "top ten stockbroker", "year-to-date", "sounds ngx", "gong", "appoints", "acting managing director"]
-UP_N = UP_G + ["hits"]
-DOWN_N = DOWN_G + ["softens"]
-NIG_PROD = ["production", "output", "barrels", "crude", "petroleum", "refinery"]
-NIGERIAN_SOURCES = {"Nairametrics", "BusinessDay", "Premium Times", "NGX Group", "National Accord", "Head Topics Nigeria", "Tribune Online",
-                    "Vanguard", "Guardian Nigeria", "Daily Trust", "Leadership", "Sahara Reporters", "The Cable", "Punch", "Investors King",
-                    "Techpoint Africa", "The Eagle Online", "Channels TV", "ThisDay"}
-CURATED_DUP_URLS = {"https://nairametrics.com/2020/03/20/devaluation-is-here-as-cbn-sells-dollars-at-n380-usd/",
-                    "https://www.vanguardngr.com/2017/09/nigeria-exits-recession-economy-grows-0-6-q2-data/",
-                    "https://nairametrics.com/2017/04/22/cbns-new-fx-window-for-investors-and-exporters-explained/",
-                    "https://en.wikipedia.org/wiki/Occupy_Nigeria"}
-
-
-def tags_for(headline, allowed, tagmap):
-    h = headline.lower()
-    hit = [t for t, words, ctx in tagmap if t in allowed and has_any(h, words) and (not ctx or has_any(h, ctx))]
-    if "nigeria" in h and has_any(h, NIG_PROD):
-        hit.append("NigeriaProduction")
-    out = []
-    for t in hit:
-        if t not in out:
-            out.append(t)
-    return "|" + "|".join(out) + "|" if out else None
-
-
-def cause_for(headline):
-    t = headline.strip()
-    if t.endswith("."):
-        t = t[:-1]
-    c1, c2 = t[:1], t[1:2]
-    lead = c1.lower() if (c1 == c1.upper() and c2 == c2.lower() and c2 != c2.upper()) else c1
-    return lead + t[1:]
-
-
-def rss_date(stamp):
-    s = stamp.split(", ", 1)[1].strip() if ", " in stamp else ""
-    p = [x for x in s.split(" ") if x]
-    try:
-        return date(int(p[2]), MON3.index(p[1]) + 1, int(p[0]))
-    except Exception:
-        return None
-
-
-def make_rows(items, src, allowed, tagmap, stop, cutoff):
-    out = []
-    for start, head, link in items:
-        if start is None or start < cutoff or not head or len(head) <= 12 or not link or has_any(head.lower(), stop):
-            continue
-        g = tags_for(head, allowed, tagmap)
-        if not g:
-            continue
-        out.append({"s": start.isoformat(), "e": start.isoformat(), "g": g, "c": cause_for(head), "u": link, "src": src, "r": 3})
-    return out
-
-
-def rss_items(text, ents, iso=False):
-    items = []
-    for c in text.split("<item>")[1:]:
-        head = tidy(between(c, "<title>", "</title>"), ents)
-        link = tidy(between(c, "<link>", "</link>"), ents)
-        if iso:
-            st = between(c, "updated>", "</a10:updated>")
-            try:
-                d = date(int(st[0:4]), int(st[5:7]), int(st[8:10]))
-            except Exception:
-                d = None
-        else:
-            d = rss_date(between(c, "<pubDate>", "</pubDate>"))
-        items.append((d, head, link))
-    return items
-
-
-def dated_by_link(items):
-    out = []
-    for d, head, link in items:
-        m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", link or "")
-        if d is None and m:
-            try:
-                d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-            except ValueError:
-                d = None
-        out.append((d, head, link))
-    return out
-
-
-def wp_items(url):
-    posts = jget(url, timeout=45, tries=2)
-    items = []
-    for p in posts:
+def item_date(stamp, link):
+    """Day of publication from the feed's own date (RSS or ISO form), else from the address."""
+    s = (stamp or "").strip()
+    m = re.match(r"(20\d\d)-(\d\d)-(\d\d)", s)
+    if m:
+        return date(*map(int, m.groups()))
+    m = re.search(r"\b(\d{1,2}) (%s)[a-z]* (20\d\d)" % "|".join(MON3), s)
+    if m:
+        return date(int(m.group(3)), MON3.index(m.group(2)) + 1, int(m.group(1)))
+    m = re.search(r"/(20\d\d)/(\d\d)/(\d\d)/", link or "")
+    if m:
         try:
-            d = datetime.fromisoformat(p["date"][:19]).date()
-        except Exception:
-            d = None
-        items.append((d, tidy((p.get("title") or {}).get("rendered"), ENTS), p.get("link")))
-    return items
+            return date(*map(int, m.groups()))
+        except ValueError:
+            pass
+    return None
 
 
-def localise(row):
-    g = row["g"]
-    if row["src"] in NIGERIAN_SOURCES:
-        for t in ("|Brent|", "|GlobalProduction|", "|GlobalConsumption|"):
-            g = g.replace(t, "|")
-        if g in ("|", ""):
-            return None
-    if "|Unemployment|" in g:
-        c = row["c"].lower()
-        if has_any(c, UNEMP_FOREIGN) and not has_any(c, UNEMP_NIG):
-            g = g.replace("|Unemployment|", "|")
-            if g in ("|", ""):
-                return None
-    row["g"] = g
-    return row
+def feed_items(url, kind):
+    if kind == "wp":
+        return [(item_date(p.get("date"), p.get("link")), (p.get("title") or {}).get("rendered"), p.get("link"))
+                for p in json.loads(get(url, tries=2, timeout=45, accept="application/json", ua=SITE_UA))]
+    text = get(url, tries=2, timeout=45, ua=SITE_UA)
+    out = []
+    for c in re.split(r"<item[ >]", text)[1:]:
+        head = re.search(r"<title[^>]*>(.*?)</title>", c, re.S)
+        link = re.search(r"<link[^>]*>(.*?)</link>", c, re.S)
+        stamp = re.search(r"updated>(.*?)</a10:updated>" if kind == "atom10" else r"<(?:pubDate|dc:date)[^>]*>(.*?)</", c, re.S)
+        link = tidy(link.group(1), ENTS) if link else None
+        out.append((item_date(tidy(stamp.group(1), ENTS) if stamp else None, link), tidy(head.group(1), ENTS) if head else None, link))
+    if not out:
+        raise RuntimeError("no items in the feed")
+    return out
 
 
 def fetch_events():
-    cutoff = TODAY - timedelta(days=365)
+    """Read every feed at the same time. A feed that fails is reported and skipped; the rest carry on."""
+    from concurrent.futures import ThreadPoolExecutor
+    cutoff = TODAY - timedelta(days=60)
     rows, ok, bad = [], [], []
 
-    def run(name, fn):
+    def one(f):
         try:
-            got = fn()
-            rows.extend(got)
-            ok.append("%s %d" % (name, len(got)))
+            return f, feed_items(f[1], f[3]), None
         except Exception as e:
-            bad.append("%s (%s)" % (name, str(e)[:60]))
+            return f, [], str(e)[:60]
 
-    # first partition: global feeds
-    run("EIA", lambda: make_rows(rss_items(get("https://www.eia.gov/rss/todayinenergy.xml", tries=2, timeout=45), ENTS_GLOBAL),
-                                 "EIA Today in Energy", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
-    run("CBN", lambda: make_rows(rss_items(get("https://www.cbn.gov.ng/api/rssfeed/newsfeed", tries=2, timeout=45), ENTS_GLOBAL, iso=True),
-                                 "Central Bank of Nigeria", NIGERIA_TAGS, TAGMAP_G, STOP_G, cutoff))
-    run("OilPrice", lambda: make_rows(rss_items(get("https://oilprice.com/rss/main", tries=2, timeout=45), ENTS_GLOBAL),
-                                      "OilPrice.com", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
-    # Two more global oil news feeds (added 20 Dec 2026, same global rules). World Oil's feed has no dates, so the date
-    # is read from the link.
-    run("Rigzone", lambda: make_rows(rss_items(get("https://www.rigzone.com/news/rss/rigzone_latest.aspx", tries=2, timeout=45), ENTS_GLOBAL),
-                                     "Rigzone", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
-    run("WorldOil", lambda: make_rows(dated_by_link(rss_items(get("https://www.worldoil.com/rss?feed=news", tries=2, timeout=45), ENTS_GLOBAL)),
-                                      "World Oil", GLOBAL_TAGS, TAGMAP_G, STOP_G, cutoff))
-    # second partition: Nigerian feeds
-    ng = []
-
-    def ngfeed(name, url, src):
-        return lambda: [r for r in make_rows(rss_items(get(url, tries=2, timeout=45), ENTS), src, ALLOWED_N, TAGMAP_N, STOP_N, cutoff)]
-
-    def ngwp(name, url, src):
-        return lambda: make_rows(wp_items(url), src, ALLOWED_N, TAGMAP_N, STOP_N, cutoff)
-
-    feeds = [("NM1", ngfeed, "https://nairametrics.com/feed/", "Nairametrics"),
-             ("NM2", ngfeed, "https://nairametrics.com/category/economy/feed/", "Nairametrics"),
-             ("NM3", ngfeed, "https://nairametrics.com/category/market-news/feed/", "Nairametrics"),
-             ("NM4", ngfeed, "https://nairametrics.com/category/energy/feed/", "Nairametrics"),
-             ("BD1", ngwp, "https://businessday.ng/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_fields=date,link,title", "BusinessDay"),
-             ("BD2", ngwp, "https://businessday.ng/wp-json/wp/v2/posts?categories=1023&per_page=100&orderby=date&order=desc&_fields=date,link,title", "BusinessDay"),
-             ("BD3", ngwp, "https://businessday.ng/wp-json/wp/v2/posts?categories=229502&per_page=100&orderby=date&order=desc&_fields=date,link,title", "BusinessDay"),
-             ("PT1", ngfeed, "https://www.premiumtimesng.com/feed", "Premium Times"),
-             ("PT2", ngfeed, "https://www.premiumtimesng.com/category/business/feed", "Premium Times"),
-             ("NGX", ngfeed, "https://ngxgroup.com/feed/", "NGX Group"),
-             ("NA1", ngfeed, "https://nationalaccordnewspaper.com/feed/", "National Accord"),
-             ("HT1", ngfeed, "https://ng.headtopics.com/rss", "Head Topics Nigeria")]
-    before = len(rows)
-    for name, kind, url, src in feeds:
-        run(name, kind(name, url, src))
-    ng = rows[before:]
-    del rows[before:]
-
-    def unemp(url, src):
-        def f():
-            out = []
-            for d, h, link in wp_items(url):
-                if not h or not link or d is None:
-                    continue
-                hl = h.lower()
-                if not has_any(hl, UNEMP_NIG) or has_any(hl, UNEMP_FOREIGN) or has_any(hl, STOP_N):
-                    continue
-                rank = 2 if "rate" in hl and ("nbs" in hl or "%" in hl) else 3
-                out.append({"s": d.isoformat(), "e": d.isoformat(), "g": "|Unemployment|", "c": cause_for(h), "u": link, "src": src, "r": rank})
-            return out
-        return f
-    q = "search=unemployment&search_columns=post_title&per_page=100&orderby=date&order=desc&after=2021-01-01T00:00:00&_fields=date,link,title"
-    before = len(rows)
-    run("UnempNM", unemp("https://nairametrics.com/wp-json/wp/v2/posts?" + q, "Nairametrics"))
-    run("UnempBD", unemp("https://businessday.ng/wp-json/wp/v2/posts?" + q, "BusinessDay"))
-    un, seen = [], set()
-    for r in rows[before:]:
-        if r["c"] not in seen:
-            seen.add(r["c"])
-            un.append(r)
-    del rows[before:]
-    for r in ng + un:
-        if r["u"] in CURATED_DUP_URLS:
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(one, FEEDS))
+    for (name, url, src, kind), items, err in results:
+        if err:
+            bad.append("%s (%s)" % (name, err))
             continue
-        r = localise(r)
-        if r:
-            rows.append(r)
+        n = 0
+        for d, head, link in items:
+            if d is None or not head or not link or link in SKIP_URLS or d > TODAY + timedelta(days=1):
+                continue
+            if d < cutoff and name != "Unemp":
+                continue
+            if src == "AllAfrica":
+                if not head.startswith("Nigeria: "):
+                    continue
+                head = head[9:]
+            k = news_rules.classify(head, src)
+            if not k or k[2] < news_rules.MIN_SCORE:
+                continue
+            iso = min(d, TODAY).isoformat()
+            rows.append({"s": iso, "e": iso, "g": "|" + "|".join(k[1]) + "|", "c": news_rules.clean(head), "u": link, "src": src, "r": 3})
+            n += 1
+        ok.append("%s %d" % (name, n))
     return rows, ok, bad
+
+
+def thin(rows):
+    """Every note stays. Headlines from the last 120 days all stay; for earlier months the four strongest of each
+    series tag are sent to the page, which keeps the file small. The archive keeps everything."""
+    recent = (TODAY - timedelta(days=120)).isoformat()
+    keep, per = [], {}
+    for r in sorted(rows, key=lambda r: -r["score"]):
+        if r["kind"] != "h" or r["s"] >= recent:
+            keep.append(r)
+            continue
+        ks = [(t, r["s"][:7]) for t in r["g"].strip("|").split("|")]
+        if any(per.get(k, 0) < 4 for k in ks):
+            for k in ks:
+                per[k] = per.get(k, 0) + 1
+            keep.append(r)
+    return keep
 
 
 def build_events():
     path = D("events", "archive.json")
     arc = load(path, [])
     keys = {(r["u"], r["s"]) for r in arc}
+    urls = {r["u"] for r in arc if r["r"] == 3}
     try:
         new, ok, bad = fetch_events()
     except Exception as e:
@@ -858,10 +748,10 @@ def build_events():
     for r in new:
         for f in ("c", "src", "u", "g"):
             r[f] = re.sub(r"[\r\n\u00a6\u00b6]+", " ", r[f] or "").strip()
-        k = (r["u"], r["s"])
-        if k in keys or not r["u"]:
+        if (r["u"], r["s"]) in keys or r["u"] in urls:
             continue
-        keys.add(k)
+        keys.add((r["u"], r["s"]))
+        urls.add(r["u"])
         arc.append(r)
         added.append(r)
     if added:
@@ -869,9 +759,17 @@ def build_events():
         with open(path, "w", encoding="utf-8") as f:
             json.dump(arc, f, ensure_ascii=False, indent=0)
             f.write("\n")
-    STATUS["events"] = "%d rows, %d new; feeds ok: %s%s" % (len(arc), len(added), ", ".join(ok), ("; failed: " + ", ".join(bad)) if bad else "")
-    arc_sorted = sorted(arc, key=lambda r: (r["s"], -r["r"]), reverse=True)
-    return "\u00b6".join("\u00a6".join([r["s"], r["e"], r["g"], r["c"], r["u"], r["src"], str(r["r"])]) for r in arc_sorted)
+    notes = load(D("events", "notes.json"), [])
+    for r in notes:
+        r["note"] = 1
+    show = thin(news_rules.prepare(arc + notes))
+    show.sort(key=lambda r: (r["s"], r["score"], r["u"]), reverse=True)
+    STATUS["events"] = "%d in the archive, %d new, %d shown (%d notes); feeds ok: %s%s" % (
+        len(arc), len(added), len(show), sum(1 for r in show if r["kind"] != "h"), ", ".join(ok), ("; failed: " + ", ".join(bad)) if bad else "")
+    clean = lambda x: re.sub(r"[\r\n\u00a6\u00b6]+", " ", str(x or "")).strip()
+    # fields: start, end, tags, text, link, publisher, rank, category, score, publishers that carried it, n = note, p = note used only in a comment, h = headline; readings the note is for
+    return "\u00b6".join("\u00a6".join(clean(x) for x in (r["s"], r["e"], r["g"], r["c"], r["u"], r["src"], r["r"], r["cat"], r["score"], r["n"], r["kind"], r.get("pin", "")))
+                         for r in show)
 
 
 # ---------------------------------------------------------------- main

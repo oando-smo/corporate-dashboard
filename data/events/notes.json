@@ -1,0 +1,262 @@
+[
+ {
+  "s": "2025-09-07",
+  "e": "2025-09-07",
+  "g": "|Brent|GlobalProduction|",
+  "c": "eight OPEC+ members agreed to raise output again from October",
+  "u": "https://boereport.com/2025/09/07/eight-opec-members-agree-to-raise-oil-production-by-137000-bpd-in-october/",
+  "src": "BOE Report",
+  "r": 1,
+  "cat": "OPEC+",
+  "pin": "gprod@2025-09,gprod@2025"
+ },
+ {
+  "s": "2025-12-31",
+  "e": "2025-12-31",
+  "g": "|Brent|GlobalProduction|",
+  "c": "supply outpaced demand and Brent headed for a third straight yearly loss",
+  "u": "https://boereport.com/2025/12/31/oil-edges-up-but-brent-on-course-for-longest-stretch-of-annual-losses-in-2025/",
+  "src": "BOE Report",
+  "r": 1,
+  "cat": "Oil price",
+  "pin": "brent@2025-12,brent@2026-01,brent@2025"
+ },
+ {
+  "s": "2026-05-13",
+  "e": "2026-05-13",
+  "g": "|Brent|GlobalConsumption|",
+  "c": "forecasters were cutting their demand estimates because of the Iran war",
+  "u": "https://boereport.com/2026/05/13/opec-cuts-2026-global-oil-demand-growth-forecast/",
+  "src": "BOE Report",
+  "r": 1,
+  "cat": "Demand",
+  "pin": "gcons@2026-05"
+ },
+ {
+  "s": "2026-09-09",
+  "e": "2026-09-09",
+  "g": "|Brent|GlobalProduction|",
+  "c": "Brent passed $100 a barrel for the first time since July as the conflict in the Middle East intensified",
+  "u": "https://boereport.com/2026/09/09/brent-crude-rises-above-100-a-barrel-as-middle-east-conflict-intensifies/",
+  "src": "BOE Report",
+  "r": 2,
+  "cat": "Conflict and sanctions"
+ },
+ {
+  "s": "2026-10-02",
+  "e": "2026-10-02",
+  "g": "|Brent|GlobalConsumption|",
+  "c": "the G7 countries agreed to release 100 million barrels of oil and fuel to bring down fuel prices",
+  "u": "https://boereport.com/2026/10/02/g7-to-release-100-million-barrels-of-oil-in-attempt-to-tame-soaring-fuel-prices/",
+  "src": "BOE Report",
+  "r": 2,
+  "cat": "Stocks"
+ },
+ {
+  "s": "2026-10-16",
+  "e": "2026-10-16",
+  "g": "|Brent|GlobalProduction|",
+  "c": "uncertainty over Middle East supplies took Brent to its highest in a month",
+  "u": "https://boereport.com/2026/10/16/us-energy-stocks-gain-as-oil-tops-100-on-supply-fears/",
+  "src": "BOE Report",
+  "r": 1,
+  "cat": "Conflict and sanctions",
+  "pin": "brent@2026-10"
+ },
+ {
+  "s": "2010-10-01",
+  "e": "2010-10-01",
+  "g": "|NigeriaProduction|",
+  "c": "after the 2009 amnesty for Niger Delta militants reduced attacks on oil facilities",
+  "u": "https://www.eia.gov/beta/international/analysis_includes/countries_long/nigeria/archive/pdf/nigeria_2012.pdf",
+  "src": "US Energy Information Administration",
+  "r": 1,
+  "cat": "Oil output",
+  "pin": "nig@2010-10,nig@2010",
+  "hide": 1
+ },
+ {
+  "s": "2012-12-31",
+  "e": "2012-12-31",
+  "g": "|NGX|",
+  "c": "while the wider stock market closed the year about 35% higher",
+  "u": "https://nairametrics.com/2012/12/31/stock-market-summary-on-final-day-of-2012/",
+  "src": "Nairametrics",
+  "r": 1,
+  "cat": "Stock market",
+  "pin": "ngx@2012-12,ngx@2012",
+  "hide": 1
+ },
+ {
+  "s": "2016-06-02",
+  "e": "2016-06-02",
+  "g": "|Power|",
+  "c": "militant attacks on gas pipelines in the Niger Delta had cut the fuel supply to power stations",
+  "u": "https://www.thisdaylive.com/2016/06/03/darkness-looms-as-militant-attacks-cut-power/",
+  "src": "ThisDay",
+  "r": 1,
+  "cat": "Power",
+  "pin": "powG@2016-06,powG@2016"
+ },
+ {
+  "s": "2021-12-31",
+  "e": "2021-12-31",
+  "g": "|NGX|",
+  "c": "the wider stock market ended the year with a gain of 6.7%",
+  "u": "https://businessday.ng/markets/article/nigerias-stock-market-ends-year-2021-with-positive-return-of-6-7/",
+  "src": "BusinessDay",
+  "r": 2,
+  "cat": "Stock market",
+  "pin": "ngx@2021-12,ngx@2021"
+ },
+ {
+  "s": "2022-08-17",
+  "e": "2022-08-17",
+  "g": "|Power|",
+  "c": "a strike by electricity workers shut the national grid",
+  "u": "https://nairametrics.com/2022/08/18/power-restored-as-electricity-workers-suspend-strike-for-2-weeks/",
+  "src": "Nairametrics",
+  "r": 1,
+  "cat": "Power",
+  "pin": "powG@2022-08"
+ },
+ {
+  "s": "2024-04-16",
+  "e": "2024-04-16",
+  "g": "|Reserves|FX|",
+  "c": "external reserves fell to their lowest level in more than six years while the central bank worked to steady the naira",
+  "u": "https://nairametrics.com/2024/04/16/nigerias-fx-reserves-dip-by-over-2-billion-in-less-than-one-month-hit-lowest-level-in-over-six-years/",
+  "src": "Nairametrics",
+  "r": 1,
+  "cat": "Reserves",
+  "pin": "res@2024-04"
+ },
+ {
+  "s": "2024-11-13",
+  "e": "2024-11-13",
+  "g": "|FX|",
+  "c": "the naira fell to a record low on the official market as foreign exchange turnover dropped",
+  "u": "https://businessday.ng/markets/article/naira-hits-record-low-of-n1689-88-as-fx-turnover-drops/",
+  "src": "BusinessDay",
+  "r": 1,
+  "cat": "Naira",
+  "pin": "fx@2024-11"
+ },
+ {
+  "s": "2025-12-31",
+  "e": "2025-12-31",
+  "g": "|NGX|",
+  "c": "the All-Share Index closed the year at a record high",
+  "u": "https://nairametrics.com/2025/12/31/ngx-all-share-index-hits-record-155613-points-closes-2025-higher/",
+  "src": "Nairametrics",
+  "r": 2,
+  "cat": "Stock market",
+  "pin": "ngx@2025-12"
+ },
+ {
+  "s": "2026-01-25",
+  "e": "2026-01-25",
+  "g": "|Reserves|FX|",
+  "c": "external reserves passed $46 billion for the first time in about eight years",
+  "u": "https://nairametrics.com/2026/01/25/external-reserves-cross-46-billion-highest-level-in-eight-years/",
+  "src": "Nairametrics",
+  "r": 2,
+  "cat": "Reserves",
+  "pin": "res@2026-01"
+ },
+ {
+  "s": "2026-07-31",
+  "e": "2026-07-31",
+  "g": "|Power|",
+  "c": "power generation had been above 5,000 megawatts for two weeks",
+  "u": "https://nairametrics.com/2026/07/31/fg-rules-out-electricity-tariff-hike-as-power-generation-steadies-at-5000mw/",
+  "src": "Nairametrics",
+  "r": 2,
+  "cat": "Power",
+  "pin": "powG@2026-08,powG@2026"
+ },
+ {
+  "s": "2026-08-18",
+  "e": "2026-08-18",
+  "g": "|Budget|",
+  "c": "gross statutory revenue rose 17.8% on the month before, with better collection from oil and other sources",
+  "u": "https://www.thisdaylive.com/2026/08/19/fg-states-local-govts-share-n3trn-july-revenue/",
+  "src": "ThisDay",
+  "r": 1,
+  "cat": "Revenue sharing",
+  "pin": "faac@2026-07"
+ },
+ {
+  "s": "2026-09-03",
+  "e": "2026-09-03",
+  "g": "|FX|Reserves|",
+  "c": "the naira reached its strongest level in two years as external reserves rose",
+  "u": "https://businessday.ng/news/article/naira-hits-two-year-high-of-n1315-67-as-reserves-reach-53-99bn/",
+  "src": "BusinessDay",
+  "r": 1,
+  "cat": "Naira",
+  "pin": "fx@2026-09"
+ },
+ {
+  "s": "2026-09-05",
+  "e": "2026-09-05",
+  "g": "|NGX|",
+  "c": "the Securities and Exchange Commission approved the Dangote Refinery share sale, expected to be the largest in Africa",
+  "u": "https://nairametrics.com/2026/09/05/sec-approves-dangote-refinerys-n2-15-trillion-ipo-africas-biggest-share-sale/",
+  "src": "Nairametrics",
+  "r": 1,
+  "cat": "Stock market",
+  "pin": "ngx@2026-09,ngx@2026"
+ },
+ {
+  "s": "2026-09-22",
+  "e": "2026-09-22",
+  "g": "|Inflation|FX|GDP|",
+  "c": "the central bank cut its policy rate by 350 basis points, its largest cut on record",
+  "u": "https://businessday.ng/business-economy/article/cbn-slashes-rate-in-record-cut-as-benchmark-catches-up-with-market/",
+  "src": "BusinessDay",
+  "r": 1,
+  "cat": "Interest rates"
+ },
+ {
+  "s": "2026-10-05",
+  "e": "2026-10-05",
+  "g": "|Reserves|FX|",
+  "c": "external reserves were rising on stronger oil receipts",
+  "u": "https://businessday.ng/pro/article/naira-gains-as-reserves-hit-54-9bn-on-stronger-oil-receipts/",
+  "src": "BusinessDay",
+  "r": 1,
+  "cat": "Reserves",
+  "pin": "res@2026-10"
+ },
+ {
+  "s": "2026-11-24",
+  "e": "2026-11-24",
+  "g": "|Inflation|FX|GDP|",
+  "c": "the central bank held its policy rate at 23% and pointed to inflation risks",
+  "u": "https://nairametrics.com/2026/11/24/cbn-retains-mpr-at-23/",
+  "src": "Nairametrics",
+  "r": 2,
+  "cat": "Interest rates"
+ },
+ {
+  "s": "2026-12-16",
+  "e": "2026-12-16",
+  "g": "|Budget|",
+  "c": "the President signed the revised 2026 budget of N66.45 trillion into law",
+  "u": "https://nairametrics.com/2026/12/16/tinubu-signs-n66-45-trillion-2026-revised-budget-bill-into-law/",
+  "src": "Nairametrics",
+  "r": 2,
+  "cat": "Federal budget"
+ },
+ {
+  "s": "2026-12-17",
+  "e": "2026-12-17",
+  "g": "|Power|",
+  "c": "the national grid collapsed twice in 24 hours",
+  "u": "https://businessday.ng/energy/article/national-grid-collapses-second-time-in-24-hours/",
+  "src": "BusinessDay",
+  "r": 2,
+  "cat": "Power"
+ }
+]
