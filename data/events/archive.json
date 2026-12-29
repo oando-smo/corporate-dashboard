@@ -1008,6 +1008,24 @@
 "r": 3
 },
 {
+"s": "2026-12-29",
+"e": "2026-12-29",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "API Sees US Crude Inventories Surging",
+"u": "https://oilprice.com/Latest-Energy-News/World-News/API-See-US-Crude-Inventories-Surging.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-29",
+"e": "2026-12-29",
+"g": "|Brent|",
+"c": "Speculators hike net-long positions in Brent",
+"u": "https://www.hellenicshippingnews.com/speculators-hike-net-long-positions-in-brent-9/",
+"src": "Hellenic Shipping News",
+"r": 3
+},
+{
 "s": "2026-12-28",
 "e": "2026-12-28",
 "g": "|Power|",
