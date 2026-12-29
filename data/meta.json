@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29T15:45:22Z",
+ "asof": "2026-12-29T16:17:20Z",
  "status": {
   "brent": "ok, 3265 rows to 2026-12-29",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -8,7 +8,7 @@
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-24",
   "inf": "ok, 287 rows to 2026-11-01",
-  "fx": "ok, 980 rows to 2026-12-24",
+  "fx": "ok, 981 rows to 2026-12-29",
   "unemp": "ok, 35 rows to 2025-01-01",
   "gdpg": "ok, NBS workbook 1442, nothing new",
   "gdpc": "ok, nothing new",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "3562 in the archive, 7 new, 3134 shown (237 notes); feeds ok: EIA 9, EIApress 1, OilPrice 8, Rigzone 4, WorldOil 1, OGJ 3, Hellenic 11, BOE 5, GuardianUK 5, gCaptain 1, Investing 2, CBN 1, NM1 5, NM2 8, NM3 11, NM4 5, BD1 15, BD2 39, BD3 29, BD4 31, PT1 2, PT2 1, ThisDay 1, Punch 5, Vanguard 4, DailyTrust 1, Tribune 6, NAN 0, BizPost 1, Whistler 12, DailyPost 8, InvKing 2, MktForces 2, NatAccord 0, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 0, AllAfrica 10, HeadTopics 0, Unemp 52; failed: NGX (TimeoutError: The read operation timed out)"
+  "events": "3565 in the archive, 3 new, 3136 shown (237 notes); feeds ok: EIA 9, EIApress 1, OilPrice 8, Rigzone 4, WorldOil 1, OGJ 3, Hellenic 11, BOE 5, GuardianUK 5, gCaptain 1, Investing 2, CBN 1, NM1 6, NM2 9, NM3 11, NM4 5, BD1 15, BD2 39, BD3 29, BD4 31, PT1 2, PT2 1, ThisDay 1, Punch 5, Vanguard 4, DailyTrust 1, Tribune 6, NAN 0, BizPost 1, Whistler 12, DailyPost 8, InvKing 2, MktForces 2, NatAccord 0, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 2, AllAfrica 10, HeadTopics 0, Unemp 52; failed: NGX (TimeoutError: The read operation timed out)"
  }
 }
