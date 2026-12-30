@@ -648,6 +648,51 @@
 "r": 3
 },
 {
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|GlobalProduction|",
+"c": "China's Diesel Exports Set for 40% Jump in January",
+"u": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|GlobalProduction|Brent|GlobalConsumption|",
+"c": "EIA: US refinery rates fall 225,000 b/d",
+"u": "https://www.ogj.com/general-interest/economics-markets/news/55427669/eia-us-refinery-rates-fall-225000-b-d",
+"src": "Oil & Gas Journal",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|NGX|",
+"c": "The stock market risk-off season is here",
+"u": "https://businessday.ng/opinion/article/the-stock-market-risk-off-season-is-here/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|NGX|",
+"c": "Equities market halts bullish run, loses N362bn",
+"u": "https://www.vanguardngr.com/2026/12/equities-market-halts-bullish-run-loses-n362bn/",
+"src": "Vanguard",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|FX|",
+"c": "Naira Extends Gains as Robust FX Supply Cools Dollar Pressure",
+"u": "https://dmarketforces.com/naira-extends-gains-as-robust-fx-supply-cools-dollar-pressure/",
+"src": "MarketForces Africa",
+"r": 3
+},
+{
 "s": "2026-12-29",
 "e": "2026-12-29",
 "g": "|Budget|",
