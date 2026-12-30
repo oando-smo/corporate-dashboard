@@ -720,6 +720,42 @@
 "r": 3
 },
 {
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|",
+"c": "New Stratus to take majority stake in two Venezuelan brownfield oil contracts",
+"u": "https://www.worldoil.com/news/2026/12/30/new-stratus-to-take-majority-stake-in-two-venezuelan-brownfield-oil-contracts/",
+"src": "World Oil",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "Crude Oil Inventories Surge, Exceeding Expectations",
+"u": "https://www.hellenicshippingnews.com/crude-oil-inventories-surge-exceeding-expectations/",
+"src": "Hellenic Shipping News",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "Bids submitted for Oman's Ras Markaz oil storage expansion",
+"u": "https://www.hellenicshippingnews.com/bids-submitted-for-omans-ras-markaz-oil-storage-expansion/",
+"src": "Hellenic Shipping News",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|GlobalProduction|",
+"c": "US energy firms left total rig count unchanged for the week, Baker Hughes says",
+"u": "https://boereport.com/2026/12/30/us-energy-firms-left-total-rig-count-unchanged-for-the-week-baker-hughes-says-2/",
+"src": "BOE Report",
+"r": 3
+},
+{
 "s": "2026-12-29",
 "e": "2026-12-29",
 "g": "|Budget|",
