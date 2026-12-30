@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30T09:11:32Z",
+ "asof": "2026-12-30T09:41:54Z",
  "status": {
   "brent": "ok, 3266 rows to 2026-12-30",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "3640 in the archive, 2 new, 3192 shown (237 notes); feeds ok: EIA 9, EIApress 1, OilPrice 4, Rigzone 6, WorldOil 1, OGJ 2, Hellenic 10, BOE 5, GuardianUK 5, gCaptain 1, Investing 5, CBN 1, NGX 4, NM1 8, NM2 10, NM3 11, NM4 6, BD1 21, BD2 38, BD3 31, BD4 31, PT1 1, ThisDay 3, Punch 1, Vanguard 5, DailyTrust 0, Tribune 7, NAN 0, BizPost 1, Whistler 13, DailyPost 8, InvKing 3, MktForces 2, NatAccord 0, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 2, AllAfrica 10, HeadTopics 0, Unemp 52; failed: PT2 (no items in the feed)"
+  "events": "3645 in the archive, 5 new, 3195 shown (237 notes); feeds ok: EIA 9, EIApress 1, OilPrice 5, Rigzone 7, WorldOil 1, OGJ 2, Hellenic 10, BOE 5, GuardianUK 5, gCaptain 1, Investing 5, CBN 1, NGX 4, NM1 6, NM2 10, NM3 10, NM4 6, BD1 21, BD2 38, BD3 31, BD4 31, PT1 1, ThisDay 3, Punch 0, Vanguard 5, DailyTrust 0, Tribune 7, NAN 0, BizPost 3, Whistler 13, DailyPost 8, InvKing 3, MktForces 2, NatAccord 0, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 2, AllAfrica 10, HeadTopics 0, Unemp 52; failed: PT2 (no items in the feed)"
  }
 }
