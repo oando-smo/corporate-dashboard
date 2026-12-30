@@ -702,6 +702,24 @@
 "r": 3
 },
 {
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "Oil Slides as US Crude Stockpiles Surge",
+"u": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/?rss=true",
+"src": "Rigzone",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|GlobalProduction|",
+"c": "Petrobras' Mero field tops 800,000 bpd, beating original capacity",
+"u": "https://www.worldoil.com/news/2026/12/30/petrobras-mero-field-tops-800-000-bpd-beating-original-capacity/",
+"src": "World Oil",
+"r": 3
+},
+{
 "s": "2026-12-29",
 "e": "2026-12-29",
 "g": "|Budget|",
