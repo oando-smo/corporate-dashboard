@@ -567,6 +567,24 @@
 "r": 3
 },
 {
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "US Petroleum Inventories See Major Growth As Year Ends",
+"u": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "US crude stocks and distillate inventories rise, gasoline inventories fall, EIA says",
+"u": "https://boereport.com/2026/12/30/us-crude-stocks-and-distillate-inventories-rise-gasoline-inventories-fall-eia-says/",
+"src": "BOE Report",
+"r": 3
+},
+{
 "s": "2026-12-29",
 "e": "2026-12-29",
 "g": "|Budget|",
