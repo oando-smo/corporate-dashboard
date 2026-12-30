@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30T22:54:18Z",
+ "asof": "2026-12-30T23:27:47Z",
  "status": {
   "brent": "ok, 3267 rows to 2026-12-30",
   "gprod": "ok, 59 rows to 2026-11-01",
@@ -10,12 +10,12 @@
   "inf": "ok, 287 rows to 2026-11-01",
   "fx": "ok, 982 rows to 2026-12-30",
   "unemp": "ok, 35 rows to 2025-01-01",
-  "gdpg": "failed (URLError: <urlopen error _ssl.c:994: The handshake operation timed out>), kept saved rows",
-  "gdpc": "failed (TimeoutError: The read operation timed out), kept saved rows",
+  "gdpg": "ok, NBS workbook 1442, nothing new",
+  "gdpc": "ok, nothing new",
   "theft": "ok, NUPRC annual figure via press headlines, nothing new",
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "3689 in the archive, 0 new, 3227 shown (237 notes); feeds ok: EIA 10, EIApress 1, OilPrice 7, Rigzone 6, WorldOil 3, OGJ 3, Hellenic 15, BOE 7, GuardianUK 5, gCaptain 2, Investing 5, CBN 1, NGX 4, NM1 6, NM2 11, NM3 10, NM4 6, BD1 8, BD2 39, BD3 31, BD4 31, ThisDay 0, Punch 0, Vanguard 7, DailyTrust 0, Tribune 8, BizPost 0, DailyPost 8, InvKing 3, MktForces 4, NatAccord 0, Majorwaves 1, EnergyFocus 1, SweetCrude 1, AllAfrica 9, HeadTopics 0, Unemp 52; failed: PT1 (no items in the feed), PT2 (no items in the feed), NAN (URLError: <urlopen error [Errno 101] Network is unreachable>), Whistler (no items in the feed), AfrOilGas (no items in the feed)"
+  "events": "3692 in the archive, 3 new, 3230 shown (237 notes); feeds ok: EIA 10, EIApress 1, OilPrice 7, Rigzone 6, WorldOil 3, OGJ 3, Hellenic 15, BOE 7, GuardianUK 5, gCaptain 2, Investing 5, CBN 1, NGX 4, NM1 6, NM2 11, NM3 10, NM4 6, BD1 8, BD2 39, BD3 31, BD4 31, ThisDay 0, Punch 1, Vanguard 7, DailyTrust 0, Tribune 8, BizPost 0, DailyPost 8, InvKing 3, MktForces 4, NatAccord 0, Majorwaves 1, EnergyFocus 1, SweetCrude 1, AllAfrica 10, HeadTopics 1, Unemp 52; failed: PT1 (no items in the feed), PT2 (no items in the feed), NAN (URLError: <urlopen error [Errno 101] Network is unreachable>), Whistler (no items in the feed), AfrOilGas (no items in the feed)"
  }
 }
