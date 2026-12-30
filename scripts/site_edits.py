@@ -50,7 +50,7 @@ EDITS = [
     ("src:'National Bureau of Statistics',t1:'Unemployment Rate — Annual',s1:'National unemployment rate, %'", "src:'World Bank, modelled ILO estimate',t1:'Unemployment Rate — Annual',s1:'World Bank, modelled ILO estimate, % of the labour force'", 1),
 ]
 
-# functions replaced or added from engine/news.js
+# functions replaced or added from engine/news.js and engine/stories.js
 NEWS = os.path.join(os.path.dirname(P), "news.js")
 
 
@@ -85,7 +85,7 @@ for a, b, n in EDITS:
     c = s.count(a)
     assert c == n, (c, a[:90])
     s = s.replace(a, b)
-news = open(NEWS, encoding="utf-8").read()
+news = open(NEWS, encoding="utf-8").read() + "\n" + open(os.path.join(os.path.dirname(P), "stories.js"), encoding="utf-8").read()
 for name in re.findall(r"^function (\w+)\(", news, re.M):
     a, b = span(news, name)
     body = news[a:b]

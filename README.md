@@ -12,4 +12,5 @@ The site is the CORPORATE Power BI dashboard (measures `HTML Master - Desktop` a
 * `data/events/archive.json` is the permanent news archive; new headlines are added and nothing ages out. `data/events/notes.json` holds the written notes for turning points, each with its source; `pin` names the reading a note belongs to, for example `brent@2026-10`.
 * `scripts/news_rules.py` decides what each headline is about, its category, its score and which headlines are the same story. The news sites are listed in `FEEDS` in `scripts/build_data.py`; add a site there.
 * `engine/news.js` holds the news lists and the chart comments. After editing it, run `python3 scripts/site_edits.py`, which puts it into `engine/app-script.js`.
+* `engine/stories.js` holds what was happening behind each chart, by dated phase, each fact with its source. The chart comments show the facts whose dates fall inside the selected range; the figures around them are worked out from the chart. Add new facts there and run `python3 scripts/site_edits.py`.
 * `.github/workflows/refresh.yml` runs `scripts/loop.sh`, which refreshes every 30 minutes and restarts itself.

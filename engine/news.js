@@ -60,7 +60,7 @@ function hn(tags, key) {
 function an(n, tags, e) {
   var glob = 'brent' === e[0], top;
   if (y.cmp) { top = e.map(en).join(''); top = top && "<div class='bh'>" + y.cmp + ' CHANGE</div>' + top; }
-  else { top = glob ? Ng() : Nn(); top = top && "<p class='nt nq'>" + top + '</p>'; }
+  else { top = glob ? Ng() : Nn(); if (top) top += glob ? Sn('brent') : Sn('fx') + Sn('nig'); top = top && "<p class='nt nq'>" + top + '</p>'; }
   return "<div class='br'><div class='bt'>" + n + (y.cmp ? ' · ' + y.cmp : '') + "</div><div class='bc'>" + top + Nl(tags, glob ? 'og' : 'on', 14, 'IN THE NEWS') + '</div></div>';
 }
 function Nd(q) { return 'd' === m[q].fq ? H(V(q).LastD) : 'q' === m[q].fq ? _(V(q).LastD, 'q') : S(V(q).LastD); }
@@ -142,6 +142,74 @@ function Nw(n) { return N(n.c.replace(/[.\s]+$/, '')) + ' (' + Y(n) + ')'; }
 /* a note joined to the reading it belongs to */
 function Nj(n) { return (/^(after|while) /.test(n.c) ? ', ' : ', at a time when ') + Nw(n); }
 
+/* ---------------------------------------------------------------- what was happening (facts are in engine/stories.js) */
+function Sf(x) { return N(x[1].replace(/\.$/, '')) + ' (' + Y({ src: x[2], u: x[3] }) + ').'; }
+function Sm(z, d, per) { return ('d' === per ? 'on ' : 'in ') + _(z.d, per); }
+/* the phases of a series that fall in the chosen dates, oldest first, each with the change on the chart and what was happening */
+function Sw(e, n, per, f, max) {
+  var u = (J2.u = J2.u || {})[e] = {}, all = Sp()[e] || [], o = m[e], rows = [], seen = {};
+  if (!n.length) return '';
+  all.forEach(function (h) {
+    var a = h[0] + '-01', b = h[1] ? B(P(h[1] + '-01', 1), -1) : '9999-12-31', z = n.filter(function (q) { var r = Nr(q.d, per); return r[1] >= a && r[0] <= b && ('q' !== per || r[1] <= b || '9999-12-31' === b); }),
+      x = h[3].filter(function (q) { return q[0] >= y.f && q[0] <= y.t && !seen[q[1]]; });
+    if (!z.length || !x.length) return;
+    x.forEach(function (q) { seen[q[1]] = 1; });
+    rows.push({ w: h[2], z: z, x: x, a: a });
+  });
+  if (!rows.length) {   // nothing dated inside a short choice of dates: the last thing that happened in the year before it, in the same phase
+    all.forEach(function (h) {
+      var a = h[0] + '-01', b = h[1] ? B(P(h[1] + '-01', 1), -1) : '9999-12-31', x = h[3].filter(function (q) { return q[0] <= y.t && q[0] >= P(y.f, -12); }).sort(function (i, j) { return i[0] < j[0] ? 1 : -1; });
+      if (x.length && a <= y.t && b >= y.f) rows = [{ w: 1, z: n, x: x.slice(0, 1), a: a }];
+    });
+  }
+  rows.sort(function (i, j) { return j.w - i.w; });
+  rows = rows.slice(0, max || 6).sort(function (i, j) { return i.a < j.a ? -1 : 1; });
+  var each = max ? 1 : { 1: 4, 2: 3, 3: 2 }[rows.length] || 1;
+  return rows.map(function (h) {
+    var x = h.x.slice(0, each).sort(function (i, j) { return i[0] < j[0] ? -1 : 1; }), z = h.z, i = z[0], j = z[z.length - 1], t = '';
+    x.forEach(function (q) { u[q[1]] = 1; });
+    if (z.length > 1 && (z.length < n.length || max)) {
+      var c = o.pp ? j.v - i.v : (j.v - i.v) / Math.abs(i.v) * 100, lo = i.v, hi = i.v, name = { brent: 'Brent', gprod: 'World production', gcons: 'World consumption', ngx: 'The index', nig: 'Output', res: 'Reserves', inf: 'Inflation', gdpc: 'GDP per person', gdpg: 'Growth', fx: 'The naira', powG: 'Generation', faac: 'The amount shared' }[e] || 'The figure';
+      z.forEach(function (q) { lo = Math.min(lo, q.v); hi = Math.max(hi, q.v); });
+      t = Math.abs(c) < (o.pp ? .3 : 'fx' === e ? 1 : 2) ? ('fx' === e ? 'The official rate' : name) + ' was between ' + f(lo) + ' and ' + f(hi) + ' from ' + _(i.d, per) + ' to ' + _(j.d, per) + '. '
+        : name + ' ' + ('fx' === e ? c > 0 ? 'weakened' : 'strengthened' : c > 0 ? 'rose' : 'fell') + ' from ' + f(i.v) + ' ' + Sm(i, 0, per) + ' to ' + f(j.v) + ' ' + Sm(j, 0, per) + '. ';
+    }
+    return "<p class='nt'>" + t + x.map(Sf).join(' ') + '</p>';
+  }).join('');
+}
+/* the years with the largest changes, oldest first, and what happened in them */
+function Sa(e, n, f, skip) {
+  var u = (J2.u || {})[e] || {}, o = m[e], ph = Sp()[e] || [], rows = [];
+  if (J2.u) delete J2.u[e];
+  n.forEach(function (z, i) {
+    var q = z.d.slice(0, 4), h = Sy(e, q);
+    if (!i || 1 === i && skip || q === y.t.slice(0, 4) && q !== t.slice(0, 4) && y.t.slice(5) < '12-01' && 'unemp' !== e) return;
+    if (h) h = [q, h[0], h[1], h[2]];
+    else ph.forEach(function (p) { p[3].forEach(function (x) { if (!h && x[0].slice(0, 4) === q && x[0] <= y.t && !u[x[1]]) h = x; }); });
+    if (h) rows.push({ z: z, h: h, c: o.pp ? z.v - n[i - 1].v : (z.v - n[i - 1].v) / Math.abs(n[i - 1].v) * 100, last: i === n.length - 1 });
+  });
+  rows.sort(function (i, j) { return j.last - i.last || Math.abs(j.c) - Math.abs(i.c); });
+  return rows.slice(0, 5).sort(function (i, j) { return i.z.d < j.z.d ? -1 : 1; }).map(function (r) {
+    var q = r.z.d.slice(0, 4), a = Math.abs(r.c), now = q === t.slice(0, 4) && 'unemp' !== e, w = 'fx' === e ? r.c > 0 ? 'weakened' : 'strengthened' : r.c > 0 ? 'rose' : 'fell';
+    return "<p class='nt'>In " + q + (now ? ' so far' : '') + ' the ' + ('unemp' === e ? 'rate ' : 'nig' === e ? 'total ' : 'fx' === e ? 'naira ' : 'average ') + (a < (o.pp ? .05 : .5) ? 'was little changed at ' : (now ? "has " + ({ rose: "risen", fell: "fallen" }[w] || w) : w) + ' by ' + I(a, o.pp ? 2 : 1) + (o.pp ? ' percentage points to ' : '% to ')) + f(r.z.v) + '. ' + Sf(r.h) + '</p>';
+  }).join('');
+}
+/* headlines carried inside a short choice of dates */
+function Sh(e, tags, used) {
+  if ((O(y.t) - O(y.f)) / 864e5 > 100) return '';
+  var cs = Nk(e), r = [], k = {};
+  p.filter(function (n) { return !n.nt && !used[n.u + n.c] && X(n, tags) && n.s >= y.f && n.s <= y.t && cs.indexOf(n.k) >= 0 && n.w >= 60; })
+    .sort(function (a, b) { return b.w - 6 * cs.indexOf(b.k) - (a.w - 6 * cs.indexOf(a.k)); })
+    .forEach(function (n) { var d = n.s.slice(0, 9); if (r.length < 3 && !k[d]) { k[d] = 1; r.push(n); used[n.u + n.c] = 1; } });
+  r.sort(function (a, b) { return a.s < b.s ? -1 : 1; });
+  return r.length ? "<p class='nt'>News in these dates included " + r.map(function (n) { return Nq(n) + ' on ' + H(n.s).replace(/ \d+$/, ''); }).join(r.length > 2 ? ', ' : ' and ').replace(/, (?=(?:(?!, “).)*$)(?=“)/, ' and ') + '.</p>' : '';
+}
+/* the most recent situation, for the Overview panels */
+function Sn(e) {
+  var h = (Sp()[e] || []).map(function (p) { return p[3].filter(function (x) { return x[0] >= y.f && x[0] <= y.t; }); }).filter(function (x) { return x.length; });
+  return h.length ? ' ' + Sf(h[h.length - 1][0]) : '';
+}
+
 function J2(e, n, t0, a) {
   a = a || {};
   var o = m[e], per = t0 || 'm', tags = a.tags || [o.tag], i = n.length, head = "<div class='hh'>WHAT THE CHART SHOWS</div>";
@@ -160,6 +228,7 @@ function J2(e, n, t0, a) {
   var noun = a.noun || o.noun, verb = 'y' === per ? (/average/.test(noun) ? 'was' : 'averaged') : 'avg' === o.agg && 'd' !== per ? 'averaged' : 'last' === o.agg ? 'stood at' : 'was';
   var they = /reserves/.test(noun), it = they ? 'they' : 'it';
   if ('unemp' === e || they && 'was' === verb) verb = they ? 'were' : 'was';
+  var cut = y.f.slice(5) > '01-31' && v[e][0].d < y.f, sw = 'y' === per ? i > 1 ? Sa(e, n, g, cut) : '' : Sw(e, n, per, g), sh = '';
   var A = N(noun.charAt(0).toUpperCase() + noun.slice(1)) + ' ' + (!open ? verb + ' ' + f(c.v) + ' ' + at(c) : 'last' === o.agg && 'y' !== per ? verb + ' ' + f(c.v) + ' at the latest reading of ' + _(c.d, per)
     : (they ? 'have ' : 'has ') + ('averaged' === verb ? 'averaged ' : 'been ') + f(c.v) + ' so far ' + at(c));
   if (pv) {
@@ -174,19 +243,20 @@ function J2(e, n, t0, a) {
       var x = z[0];
       if (x === c) { A += ' The latest reading is the ' + z[1] + ' of the period.'; return; }
       A += x === l ? ' The opening reading was also the ' + z[1] : ' The ' + z[1] + ' reading was ' + g(x.v) + ' ' + at(x);
-      if (!1 === a.ev && 'y' !== per) { A += '.'; return; }
+      if (sw || !1 === a.ev && 'y' !== per) { A += '.'; return; }
       var ev = Ne(e, x.d, per, tags, used), h = ev || 'y' === per ? null : Nh(e, x.d, per, tags, Nv(e, x.v), used);
       if (ev) { used[ev.u + ev.c] = 1; A += Nj(ev) + '.'; }
       else if (h) { used[h.u + h.c] = 1; A += ', when the news included ' + Nq(h) + '.'; }
       else A += '.';
     });
   }
-  if ('y' !== per && !1 !== a.ev) {
+  if ('y' !== per && !1 !== a.ev) sh = Sh(e, tags, used);
+  if ('y' !== per && !1 !== a.ev && !sh) {
     var r = Nh(e, c.d, per, tags, Nv(e, c.v), used, 1);
-    if (r) A += (r.has ? ' The latest figure was reported as ' : ' News around the latest reading included ') + Nq(r) + '.';
+    if (r && (r.has || !sw || /brent|res|fx/.test(e))) A += (r.has ? ' The latest figure was reported as ' : ' News around the latest reading included ') + Nq(r) + '.';
   }
   var ft = (a.src || o.src) + ' · ' + ('y' === per ? l.d.slice(0, 4) + ' to ' + c.d.slice(0, 4) : 'q' === per ? R(l.d) + ' to ' + R(c.d) : 'm' === per ? W(l.d) + ' to ' + W(c.d) : H(l.d) + ' to ' + H(c.d)) + ' · ' + I(i, 0) + ' ' + ({ y: 'annual', q: 'quarterly', w: 'weekly', d: 'daily' }[per] || 'monthly') + ' readings';
-  return head + "<p class='nt'>" + A + "</p><div class='ft'>" + N(ft) + '</div>';
+  return head + "<p class='nt'>" + A + '</p>' + sw + sh + "<div class='ft'>" + N(ft) + '</div>';
 }
 
 /* Nigeria oil output by year. The current year is part complete, so it is set against the same months of the year before,
@@ -207,13 +277,14 @@ function Ny() {
     A += 'Nigeria produced ' + I(c.v, 0) + ' million barrels of oil from ' + _(L(v.nig).filter(function (z) { return z.d.slice(0, 4) === yr; })[0].d, 'm').replace(/ \d+$/, '') + ' to ' + last + '.';
     if (k) { var C = (a - b) / b * 100; A += ' That is ' + (Math.abs(C) < .05 ? 'level with' : I(Math.abs(C), 1) + '% ' + (C > 0 ? 'more' : 'less') + ' than') + ' the ' + I(b, 0) + ' million barrels of the same months of ' + (+yr - 1) + '.'; }
   }
+  var sa = Sa('nig', full, function (z) { return I(z, 0) + ' million barrels'; }, y.f.slice(5) > '01-31');
   if (full.length) {
     var z = full[full.length - 1], w = full[full.length - 2], hi = z, lo = z;
     full.forEach(function (x) { if (x.v > hi.v) hi = x; if (x.v < lo.v) lo = x; });
     A += (A ? ' The last complete year, ' : 'In ') + z.d.slice(0, 4) + (A ? ', reached ' : ' Nigeria produced ') + I(z.v, 0) + ' million barrels' + (w ? ', ' + (z.v >= w.v ? 'up ' : 'down ') + I(Math.abs(z.v - w.v) / w.v * 100, 1) + '% on ' + w.d.slice(0, 4) : '') + '.';
     if (full.length > 2) [[hi, 'highest'], [lo, 'lowest']].forEach(function (x) {
       if (x[0] === z) { A += ' It is the ' + x[1] + ' complete year shown.'; return; }
-      var ev = Ne('nig', x[0].d, 'y', ['NigeriaProduction'], used); if (ev) used[ev.u + ev.c] = 1;
+      var ev = sa ? null : Ne('nig', x[0].d, 'y', ['NigeriaProduction'], used); if (ev) used[ev.u + ev.c] = 1;
       A += ' The ' + x[1] + ' was ' + I(x[0].v, 0) + ' million barrels in ' + x[0].d.slice(0, 4) + (ev ? Nj(ev) : '') + '.';
     });
   }
@@ -223,7 +294,7 @@ function Ny() {
     var td = function (z) { return I(z, z < 10 ? 2 : 1); };
     A += ' Crude oil theft and losses were ' + td(u.v) + ' million barrels in ' + u.d.slice(0, 4) + (g ? ', against ' + td(g.v) + ' million in ' + g.d.slice(0, 4) : '') + (top !== u && top !== g ? ' and a high of ' + I(top.v, 0) + ' million in ' + top.d.slice(0, 4) : '') + '.';
   }
-  return head + "<p class='nt'>" + A + "</p><div class='ft'>" + N('NUPRC monthly production and yearly theft figures · ' + q[0].d.slice(0, 4) + ' to ' + yr + ' · ' + q.length + ' years') + '</div>';
+  return head + "<p class='nt'>" + A + '</p>' + sa + "<div class='ft'>" + N('NUPRC monthly production and yearly theft figures · ' + q[0].d.slice(0, 4) + ' to ' + yr + ' · ' + q.length + ' years') + '</div>';
 }
 
 /* Global page: price, supply and demand read together */
@@ -238,5 +309,5 @@ function Nm() {
       x += ' World production was lowest in ' + S(lo.d) + ' at ' + I(lo.v, 2) + ' million barrels a day' + (cm && cm.v > lo.v ? ', which was ' + I(cm.v - lo.v, 2) + ' million below consumption' : '') + (ev ? Nj(ev) : '') + '.';
     }
   }
-  return "<div class='hh'>WHAT THE CHARTS SHOW</div><p class='nt'>" + x + "</p><div class='ft'>" + N('Yahoo Finance, Brent Crude (BZ=F) front-month futures · EIA Short-Term Energy Outlook, world totals') + '</div>';
+  return "<div class='hh'>WHAT THE CHARTS SHOW</div><p class='nt'>" + x + '</p>' + Sw('brent', U('brent'), 'm', function (z) { return '$' + I(z, 2); }, 3) + "<div class='ft'>" + N('Yahoo Finance, Brent Crude (BZ=F) front-month futures · EIA Short-Term Energy Outlook, world totals') + '</div>';
 }
