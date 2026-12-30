@@ -180,6 +180,42 @@
 "r": 3
 },
 {
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Brent|GlobalProduction|",
+"c": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
+"u": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|NGX|",
+"c": "Nigerian stocks gain N2.1 trillion in post-Christmas rally as ASI breaks 236,000 points",
+"u": "https://nairametrics.com/2026/12/30/nigerian-stocks-gain-n2-1-trillion-in-post-christmas-rally-as-asi-breaks-236000-points/",
+"src": "Nairametrics",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|FX|",
+"c": "UniCloud Africa challenges foreign cloud providers with naira hosting, 12-hour migration for banks",
+"u": "https://businessday.ng/technology/article/unicloud-africa-challenges-foreign-cloud-providers-with-naira-hosting-12-hour-migration-for-banks/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|Budget|",
+"c": "Tinubu's 2027 budget carries N28.35tn deficit, N19.5tn debt burden",
+"u": "https://businessday.ng/news-2/article/tinubus-2027-budget-carries-n28-35tn-deficit-n19-5tn-debt-burden/",
+"src": "BusinessDay",
+"r": 3
+},
+{
 "s": "2026-12-29",
 "e": "2026-12-29",
 "g": "|Budget|",
