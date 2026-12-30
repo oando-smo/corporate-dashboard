@@ -46,6 +46,8 @@ EDITS = [
     ("noun:'average daily production'", "noun:'Nigeria\u2019s oil production, excluding condensates,'", 1),
     ("noun:'the official rate'", "noun:'the official naira rate'", 1),
     ("noun:'the average official rate'", "noun:'the average official naira rate'", 1),
+    # date labels under the line charts: evenly spaced between the first and the last, so the end ones no longer touch the next
+    ("var k=Math.round(T*(i.length-1)/Math.max(1,C-1)),G=B(k),", "var k=Math.round(T*(i.length-1)/Math.max(1,C-1));if(!E&&T&&T<C-1){var gw=.31*a*ln(i[0].d,t.per).length,g0=B(0)+gw,g1=B(i.length-1)-gw;k=Math.max(1,Math.min(i.length-2,Math.round((g0+T*(g1-g0)/(C-1)-B(0))/(B(i.length-1)-B(0))*(i.length-1))))}var G=B(k),", 1),
     # the figures come from the World Bank (SL.UEM.TOTL.ZS), not from NBS
     ("src:'National Bureau of Statistics',t1:'Unemployment Rate — Annual',s1:'National unemployment rate, %'", "src:'World Bank, modelled ILO estimate',t1:'Unemployment Rate — Annual',s1:'World Bank, modelled ILO estimate, % of the labour force'", 1),
 ]

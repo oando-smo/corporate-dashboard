@@ -34,6 +34,7 @@ Sources (every one is fetched on its own; a source that fails keeps the rows sav
 import html, io, json, os, re, time, urllib.error, urllib.parse, urllib.request, zipfile
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
+from zoneinfo import ZoneInfo
 
 import news_rules
 
@@ -144,13 +145,13 @@ def dedup_sorted(pairs):
 def s_brent():
     j = jget("https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?period1=1388534400&period2=9999999999&interval=1d")
     res = j["chart"]["result"][0]
-    off = res["meta"].get("gmtoffset") or 0
     q = res["indicators"]["quote"][0]
     out = []
     for t, c in zip(res["timestamp"], q["close"]):
         if c is None:
             continue
-        d = (datetime(1970, 1, 1) + timedelta(seconds=t + off)).date().isoformat()
+        # each bar starts at midnight in New York, so the date is read there; one fixed offset put summer days a day early
+        d = datetime.fromtimestamp(t, ZoneInfo("America/New_York")).date().isoformat()
         out.append((d, round_even(c, 2)))
     return dedup_sorted(out)
 
@@ -235,7 +236,15 @@ def s_ngx():
         if e is None or v is None:
             continue
         out.append(((datetime(1970, 1, 1) + timedelta(milliseconds=e)).date().isoformat(), float(v)))
-    return dedup_sorted(out)
+    return drop_spikes(dedup_sorted(out))
+
+
+def drop_spikes(rows):
+    """Leave out a single reading more than 25% away from the days on both sides when those two agree within 10%.
+    The exchange's feed holds two (17 Feb 2014 and 23 Apr 2014). Real moves last, so they are kept."""
+    far = lambda a, b: abs(a / b - 1)
+    return [r for i, r in enumerate(rows) if not (0 < i < len(rows) - 1 and far(rows[i + 1][1], rows[i - 1][1]) < .10
+            and far(r[1], rows[i - 1][1]) > .25 and far(r[1], rows[i + 1][1]) > .25)]
 
 
 def s_nig():
@@ -528,10 +537,10 @@ def to_bn(n, unit):
 
 
 def s_faac():
-    """FAAC monthly communiques from the Federal Ministry of Information. Adds months after the last one held."""
+    """FAAC monthly communiques from the Federal Ministry of Information. Adds the months not held yet."""
     try:
         posts = jget("https://fmino.gov.ng/wp-json/wp/v2/posts?search=FAAC&per_page=100&_fields=date,link,title,content")
-        last = max(r[0] for r in seed("faac")["rows"])
+        have = {r[0] for r in seed("faac")["rows"]}
         shared, gross = [], []
         for p in posts:
             title = html.unescape(p["title"]["rendered"]).replace("\u00e2\u201a\u00a6", "\u20a6")
@@ -553,7 +562,7 @@ def s_faac():
                 prev = pd.replace(day=1) - timedelta(days=1)
                 mon, yr = prev.month, prev.year
             d = "%04d-%02d-01" % (yr, mon)
-            if d <= last:
+            if d in have or d < "2025-12-01":  # a month that was skipped and released late is still added
                 continue
             # prefer the exact figure in the text when the title rounds it
             s_val = to_bn(*amts[0])

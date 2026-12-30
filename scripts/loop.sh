@@ -11,7 +11,7 @@ while :; do
   if ! git diff --cached --quiet; then
     git commit -q -m "Data $(date -u +%Y-%m-%d\ %H:%M) UTC"
     for i in 1 2 3; do
-      git pull -q --rebase origin main && git push -q origin HEAD:main && break
+      { git pull -q --rebase -X theirs origin main || { git rebase --abort; false; }; } && git push -q origin HEAD:main && break
       sleep 10
     done
   fi

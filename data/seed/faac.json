@@ -1,6 +1,6 @@
 {
  "series": "faac",
- "note": "FAAC total shared among the three tiers of government (N bn), by revenue month. Months after the last row are added automatically from the Federal Ministry of Information FAAC releases. History taken from the CORPORATE model on 20 Dec 2026.",
+ "note": "FAAC total shared among the three tiers of government (N bn), by revenue month. Months after the last row are added automatically from the Federal Ministry of Information FAAC releases. History taken from the CORPORATE model on 20 Dec 2026. February 2021 is from the NBS report on the March 2021 disbursement.",
  "rows": [
   [
    "2020-01-01",
@@ -53,6 +53,10 @@
   [
    "2021-01-01",
    "640.31"
+  ],
+  [
+   "2021-02-01",
+   "605.59"
   ],
   [
    "2021-03-01",

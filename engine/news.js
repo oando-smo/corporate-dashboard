@@ -143,11 +143,62 @@ function Nw(n) { return N(n.c.replace(/[.\s]+$/, '')) + ' (' + Y(n) + ')'; }
 function Nj(n) { return (/^(after|while) /.test(n.c) ? ', ' : ', at a time when ') + Nw(n); }
 
 /* ---------------------------------------------------------------- what was happening (facts are in engine/stories.js) */
-function Sf(x) { return N(x[1].replace(/\.$/, '')) + ' (' + Y({ src: x[2], u: x[3] }) + ').'; }
+function Sf(x) { return x[4] ? '“' + N(K(x[1]).replace(/\.$/, '')) + '” was reported on ' + H(x[0]) + ' (' + Y({ src: x[2], u: x[3] }) + ').' : N(x[1].replace(/\.$/, '')) + ' (' + Y({ src: x[2], u: x[3] }) + ').'; }
 function Sm(z, d, per) { return ('d' === per ? 'on ' : 'in ') + _(z.d, per); }
+/* the headlines that best tell what happened between two dates, strongest first. c is the change on the chart: a report of a rise is
+   preferred while the figure rose, and of a fall while it fell. */
+function Se(e, a, b, c, k) {
+  var cs = Nk(e), tag = m[e].tag, r = [], days = (O(b) - O(a)) / 864e5,
+    up = /\b(rise|rose|rising|gain|jump|surge|climb|rall|record|soar|boost|recover|rebound|increas|expand|accelerat|grow|grew|high)/i, dn = /\b(fall|fell|drop|slip|slid|declin|low|slump|eas|slow|cut|shrink|shrank|plunge|tumbl|loss|lose|weak)/i;
+  if ('fx' === e) { up = /weaken|depreciat|fall|fell|slip|drop|pressure|slump|crash|los|low/i; dn = /gain|strengthen|appreciat|firm|rise|rose|rally|high/i; }
+  var word = { brent: /(oil|brent|crude)\b.*(price|slip|fall|fell|drop|rise|rose|gain|surge|jump|climb|tumbl|slump|settle|rall|snap|dip|\$\d)|prices.*(oil|crude)/i, inf: /inflation/i, gdpc: /(gdp|econom).*(gr[eo]w|accelerat|expand|shr[ai]nk|contract|recession|\d%)|recession/i,
+    gdpg: /(gdp|econom).*(gr[eo]w|accelerat|expand|shr[ai]nk|contract|recession)|recession/i, powG: /^(?!.*(mini-?grid|licen|permit|recover|revenue|billion|meter)).*(generation|grid|megawatt|\bmw\b|blackout|outage|gas supply|vandal)/i, faac: /(faac|federation|states).*(shar|distribut|disburs|revenue)|(shar|distribut|disburs).*(faac|states)/i,
+    ngx: /all-share|\basi\b|stock market|equit|seplat|aradel|oando|(oil|energy).*(stock|shares|index)/i, res: /reserves/i, fx: /naira/i, nig: /output|production|bpd|barrels|pipeline/i, gcons: /^(?!.*production).*(demand|consum)/i, gprod: /^(?!.*(brent|price)).*(output|production|supply)/i }[e],
+    not = /\?|\b(could|may|might|should|will|opinion|analysis|explainer|how|why|what|top \d+|projects?|projected|predicts?|sees|expects?|targets? (?!.*(raise|cut))|recipient|tops state|omits)\b|\bto (surge|hit|grow|reach|rise|fall)\b.*\b20\d\d\b/i;
+  p.forEach(function (n) {
+    if (n.nt || n.s < a || n.s > b || n.w < 58 || cs.indexOf(n.k) < 0 || !X(n, [tag]) || word && !word.test(n.c) || not.test(n.c) || /[A-Z]{4,} [A-Z]{4,} [A-Z]{2,}|^\[|\b[A-Z]-[A-Z]-[A-Z]|!|^[A-Z ]{8,}:|^All hail|Reserves 20\d\d$/.test(n.c)) return;
+    var q = n.w - ('brent' === e ? 2 : 5) * cs.indexOf(n.k) + 3 * Math.min(4, n.np) + (/\b(as|after|amid|due|because|over|following)\b/i.test(n.c) ? 12 : 0), u = up.test(n.c), d = dn.test(n.c);
+    if (c && u !== d) q += u === c > 0 ? 12 : -30;
+    r.push([q, n]);
+  });
+  r.sort(function (i, j) { return j[0] - i[0]; });
+  var out = [];
+  r.forEach(function (x) { if (out.length < k && !out.some(function (z) { return Math.abs(O(z[0]) - O(x[1].s)) / 864e5 < Math.min(25, days / 4); })) out.push([x[1].s, x[1].c, x[1].src, x[1].u, 1]); });
+  return out;
+}
+/* the phases in engine/stories.js, carried on by the site itself: after the last written fact the figures are split at each turning
+   point, and every new stretch takes its events from the news archive, so nothing has to be typed in for a new month */
+function Sx(e) {
+  if (Sx.p !== p) { Sx.p = p; Sx.r = {}; }
+  if (Sx.r[e]) return Sx.r[e];
+  var hand = Sp()[e] || [], out = Sx.r[e] = hand.map(function (h) { return h.slice(); }), last = out[out.length - 1], o = m[e], l0 = '', mm = [], th = { brent: 8, gprod: 2, gcons: 2, ngx: 10, nig: 7, res: 5, inf: 1, gdpc: 8, gdpg: .6, fx: 4, powG: 7, faac: 15 }[e];
+  if (!last || !th) return out;
+  out.forEach(function (h) { h[3].forEach(function (x) { if (x[0] > l0) l0 = x[0]; }); });
+  (v[e] || []).forEach(function (z) {   // one value a month: the average, or the last one for reserves
+    var k = z.d.slice(0, 7), c = mm[mm.length - 1];
+    if (k < last[0]) return;
+    if (!c || c.d !== k) mm.push({ d: k, s: z.v, n: 1 }); else if ('res' === e) c.s = z.v; else { c.s += z.v; c.n++; }
+  });
+  if (mm.length < 2) return out;
+  mm.forEach(function (z) { z.v = z.s / z.n; });
+  var by = function (a, b) { return o.pp ? b.v - a.v : (b.v - a.v) / Math.abs(a.v) * 100; }, hi = 0, lo = 0, dir = 0, cuts = [];
+  mm.forEach(function (z, i) {
+    if (dir >= 0) { if (z.v > mm[hi].v) hi = i; else if (by(mm[hi], z) <= -th) { if (hi) cuts.push(hi); dir = -1; lo = i; return; } }
+    if (dir <= 0) { if (z.v < mm[lo].v) lo = i; else if (by(mm[lo], z) >= th) { if (lo) cuts.push(lo); dir = 1; hi = i; } }
+  });
+  cuts = cuts.filter(function (i) { return mm[i].d >= l0.slice(0, 7); });
+  var from = B(l0, 1), end = function (i) { return B(P(mm[i].d + '-01', 1), -1); }, start = 0;
+  cuts.concat([mm.length - 1]).forEach(function (i, q) {
+    var c = by(mm[start], mm[i]), b = q === cuts.length ? '9999-12-31' : end(i), a = q ? B(end(start), 1) : from;
+    if (!q) { last[3] = last[3].concat(a < b ? Se(e, a, b, c, 4) : []); if (cuts.length) last[1] = mm[i].d; }
+    else { var x = Se(e, a, b, c, 4); if (x.length) out.push([mm[start].d, q === cuts.length ? '' : mm[i].d, 6, x]); }
+    start = i;
+  });
+  return out;
+}
 /* the phases of a series that fall in the chosen dates, oldest first, each with the change on the chart and what was happening */
 function Sw(e, n, per, f, max) {
-  var u = (J2.u = J2.u || {})[e] = {}, all = Sp()[e] || [], o = m[e], rows = [], seen = {};
+  var u = (J2.u = J2.u || {})[e] = {}, all = Sx(e), o = m[e], rows = [], seen = {};
   if (!n.length) return '';
   all.forEach(function (h) {
     var a = h[0] + '-01', b = h[1] ? B(P(h[1] + '-01', 1), -1) : '9999-12-31', z = n.filter(function (q) { var r = Nr(q.d, per); return r[1] >= a && r[0] <= b && ('q' !== per || r[1] <= b || '9999-12-31' === b); }),
@@ -156,12 +207,14 @@ function Sw(e, n, per, f, max) {
     x.forEach(function (q) { seen[q[1]] = 1; });
     rows.push({ w: h[2], z: z, x: x, a: a });
   });
-  if (!rows.length) {   // nothing dated inside a short choice of dates: the last thing that happened in the year before it, in the same phase
-    all.forEach(function (h) {
-      var a = h[0] + '-01', b = h[1] ? B(P(h[1] + '-01', 1), -1) : '9999-12-31', x = h[3].filter(function (q) { return q[0] <= y.t && q[0] >= P(y.f, -12); }).sort(function (i, j) { return i[0] < j[0] ? 1 : -1; });
-      if (x.length && a <= y.t && b >= y.f) rows = [{ w: 1, z: n, x: x.slice(0, 1), a: a }];
-    });
+  if (!rows.length && (O(y.t) - O(y.f)) / 864e5 > 100) {   // no written fact inside the dates: the strongest headlines inside them
+    var hs = Se(e, y.f, y.t, n[n.length - 1].v - n[0].v, 3);
+    if (hs.length) rows = [{ w: 1, z: n, x: hs, a: y.f }];
   }
+  if (!rows.length) all.forEach(function (h) {   // else the last thing that happened in the year before them, in the same phase
+    var a = h[0] + '-01', b = h[1] ? B(P(h[1] + '-01', 1), -1) : '9999-12-31', x = h[3].filter(function (q) { return q[0] <= y.t && q[0] >= P(y.f, -12); }).sort(function (i, j) { return i[0] < j[0] ? 1 : -1; });
+    if (x.length && a <= y.t && b >= y.f) rows = [{ w: 1, z: n, x: x.slice(0, 1), a: a }];
+  });
   rows.sort(function (i, j) { return j.w - i.w; });
   rows = rows.slice(0, max || 6).sort(function (i, j) { return i.a < j.a ? -1 : 1; });
   var each = max ? 1 : { 1: 4, 2: 3, 3: 2 }[rows.length] || 1;
@@ -179,13 +232,14 @@ function Sw(e, n, per, f, max) {
 }
 /* the years with the largest changes, oldest first, and what happened in them */
 function Sa(e, n, f, skip) {
-  var u = (J2.u || {})[e] || {}, o = m[e], ph = Sp()[e] || [], rows = [];
+  var u = (J2.u || {})[e] || {}, o = m[e], ph = Sx(e), rows = [];
   if (J2.u) delete J2.u[e];
   n.forEach(function (z, i) {
     var q = z.d.slice(0, 4), h = Sy(e, q);
     if (!i || 1 === i && skip || q === y.t.slice(0, 4) && q !== t.slice(0, 4) && y.t.slice(5) < '12-01' && 'unemp' !== e) return;
     if (h) h = [q, h[0], h[1], h[2]];
     else ph.forEach(function (p) { p[3].forEach(function (x) { if (!h && x[0].slice(0, 4) === q && x[0] <= y.t && !u[x[1]]) h = x; }); });
+    if (!h && Nk(e).length) h = Se(e, q + '-01-01', q + '-12-31' < y.t ? q + '-12-31' : y.t, z.v - n[i - 1].v, 1)[0];
     if (h) rows.push({ z: z, h: h, c: o.pp ? z.v - n[i - 1].v : (z.v - n[i - 1].v) / Math.abs(n[i - 1].v) * 100, last: i === n.length - 1 });
   });
   rows.sort(function (i, j) { return j.last - i.last || Math.abs(j.c) - Math.abs(i.c); });
@@ -206,8 +260,9 @@ function Sh(e, tags, used) {
 }
 /* the most recent situation, for the Overview panels */
 function Sn(e) {
-  var h = (Sp()[e] || []).map(function (p) { return p[3].filter(function (x) { return x[0] >= y.f && x[0] <= y.t; }); }).filter(function (x) { return x.length; });
-  return h.length ? ' ' + Sf(h[h.length - 1][0]) : '';
+  var h = Sx(e).map(function (p) { return p[3].filter(function (x) { return x[0] >= y.f && x[0] <= y.t; }); }).filter(function (x) { return x.length; }), x = h.length && h[h.length - 1][0], from = B(y.t, -45);
+  if ((!x || x[0] < from) && 'nig' !== e) x = Se(e, from < y.f ? y.f : from, y.t, 0, 1)[0] || x;
+  return x ? ' ' + Sf(x) : '';
 }
 
 function J2(e, n, t0, a) {
@@ -229,6 +284,7 @@ function J2(e, n, t0, a) {
   var they = /reserves/.test(noun), it = they ? 'they' : 'it';
   if ('unemp' === e || they && 'was' === verb) verb = they ? 'were' : 'was';
   var cut = y.f.slice(5) > '01-31' && v[e][0].d < y.f, sw = 'y' === per ? i > 1 ? Sa(e, n, g, cut) : '' : Sw(e, n, per, g), sh = '';
+  var su = (J2.u || {})[e] || {}; p.forEach(function (z) { if (su[z.c]) used[z.u + z.c] = 1; });
   var A = N(noun.charAt(0).toUpperCase() + noun.slice(1)) + ' ' + (!open ? verb + ' ' + f(c.v) + ' ' + at(c) : 'last' === o.agg && 'y' !== per ? verb + ' ' + f(c.v) + ' at the latest reading of ' + _(c.d, per)
     : (they ? 'have ' : 'has ') + ('averaged' === verb ? 'averaged ' : 'been ') + f(c.v) + ' so far ' + at(c));
   if (pv) {
