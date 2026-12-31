@@ -468,6 +468,24 @@
 "r": 3
 },
 {
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|GlobalProduction|",
+"c": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+"u": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+"src": "The Guardian (UK)",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Power|",
+"c": "NERC Launches e-Licensing Portal, Begins Rollout With Three Services",
+"u": "https://businesspost.ng/general/nerc-launches-e-licensing-portal-begins-rollout-with-three-services/",
+"src": "Business Post",
+"r": 3
+},
+{
 "s": "2026-12-30",
 "e": "2026-12-30",
 "g": "|Budget|",
