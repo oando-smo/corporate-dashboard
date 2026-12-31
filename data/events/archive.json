@@ -216,6 +216,78 @@
 "r": 3
 },
 {
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|GlobalProduction|",
+"c": "U.S. Rig Count Holds at 614 in Final Baker Hughes Report of 2026",
+"u": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|GlobalProduction|",
+"c": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
+"u": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Budget|",
+"c": "FG sets N1,320 rate for 2027 proposed budget, highest in three years",
+"u": "https://businessday.ng/pro/article/fg-targets-n1320-after-currency-benchmark-rises-67-in-four-years/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Budget|",
+"c": "Nigeria's proposed budget delivers $205 per citizen, lowest among peers",
+"u": "https://businessday.ng/business-economy/article/nigerias-proposed-budget-delivers-205-per-citizen-lowest-among-peers/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|NGX|Budget|",
+"c": "Nigeria's 2027 Proposed Budget And Opportunities For Capital Market Development",
+"u": "https://dailytrust.com/nigerias-2027-proposed-budget-and-opportunities-for-capital-market-development/",
+"src": "Daily Trust",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Budget|",
+"c": "Nigeria's 2027 budget and the challenge of implementation",
+"u": "https://dailytrust.com/nigerias-2027-budget-and-the-challenge-of-implementation/",
+"src": "Daily Trust",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|FX|",
+"c": "Naira Strengthens to N1,387/$1 at Official Market, N1,480/$1 at Black Market",
+"u": "https://businesspost.ng/economy/naira-strengthens-to-n1387-1-at-official-market-n1480-1-at-black-market/",
+"src": "Business Post",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Budget|",
+"c": "Nigeria's budgets becoming rollover exercises - Financial expert warns",
+"u": "https://dailypost.ng/2026/12/31/nigerias-budgets-becoming-rollover-exercises-financial-expert-warnsaaaaaa/",
+"src": "Daily Post",
+"r": 3
+},
+{
 "s": "2026-12-30",
 "e": "2026-12-30",
 "g": "|Budget|",
@@ -1005,6 +1077,15 @@
 "c": "How Exxon and Chevron Could Rewrite Iraq's Oil Future",
 "u": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
 "src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-30",
+"e": "2026-12-30",
+"g": "|FX|",
+"c": "Naira gains 7.48% in 2026 as CBN projects sustained FX stability",
+"u": "https://businessday.ng/pro/article/naira-gains-7-48-in-2026-as-cbn-projects-sustained-fx-stability/",
+"src": "BusinessDay",
 "r": 3
 },
 {
