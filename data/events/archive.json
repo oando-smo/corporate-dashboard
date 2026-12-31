@@ -333,6 +333,33 @@
 "r": 3
 },
 {
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|GlobalProduction|",
+"c": "Oil's War Premium Returns With a Vengeance",
+"u": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
+"src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|GlobalProduction|Brent|GlobalConsumption|",
+"c": "Oil prices seen easing in 2027 as supply set to grow : Reuters poll",
+"u": "https://www.investing.com/news/commodities-news/oil-prices-seen-easing-in-2027-as-supply-set-to-grow--reuters-poll-5108631",
+"src": "Investing.com",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Inflation|",
+"c": "Nigeria university lecturer salaries fail to keep pace with inflation despite 40 percent pay rise",
+"u": "https://ng.headtopics.com/news/nigeria-university-lecturer-salaries-fail-to-keep-pace-with-91168514",
+"src": "Head Topics Nigeria",
+"r": 3
+},
+{
 "s": "2026-12-30",
 "e": "2026-12-30",
 "g": "|Budget|",
