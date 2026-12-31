@@ -585,6 +585,24 @@
 "r": 3
 },
 {
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Inflation|FX|GDP|",
+"c": "Personal Statements of Members for the 308th Meeting of the Monetary Policy Committee (MPC)",
+"u": "https://www.cbn.gov.ng//Out/2026/CCD/Personal%20Statements%20of%20Members%20for%20the%20308th%20Meeting%20of%20the%20MPC_November%202026.pdf",
+"src": "Central Bank of Nigeria",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|NGX|",
+"c": "Sterling Financial rallies to N75 as NGX ends 2026 on a high",
+"u": "https://businessday.ng/briefs/article/sterling-financial-rallies-to-n75-as-ngx-ends-2026-on-a-high/",
+"src": "BusinessDay",
+"r": 3
+},
+{
 "s": "2026-12-30",
 "e": "2026-12-30",
 "g": "|Budget|",
