@@ -360,6 +360,24 @@
 "r": 3
 },
 {
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|",
+"c": "Analysts Explain Oil Price Rebound",
+"u": "https://www.rigzone.com/news/analysts_explain_oil_price_rebound-31-dec-2026-185443-article/?rss=true",
+"src": "Rigzone",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|GlobalProduction|",
+"c": "Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran",
+"u": "https://boereport.com/2026/12/31/oil-and-copper-jump-as-trump-imposes-new-tariffs-and-speculation-grows-over-iran/",
+"src": "BOE Report",
+"r": 3
+},
+{
 "s": "2026-12-30",
 "e": "2026-12-30",
 "g": "|Budget|",
