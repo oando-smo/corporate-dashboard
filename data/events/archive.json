@@ -108,6 +108,87 @@
 "r": 3
 },
 {
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Brent|GlobalProduction|GlobalConsumption|",
+"c": "USA Crude Oil Stocks Rise 5MM Barrels Week on Week",
+"u": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_5mm_barrels_week_on_week-01-jan-2027-185442-article/?rss=true",
+"src": "Rigzone",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|NGX|",
+"c": "Oil, industrial stocks lead NGX rally with over 100% gains in 2026",
+"u": "https://businessday.ng/pro/article/oil-industrial-stocks-lead-ngx-rally-with-over-100-gains-in-2026/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|NGX|",
+"c": "Nigerian stocks record strongest performance in 19 years",
+"u": "https://businessday.ng/pro/article/nigerian-stocks-record-strongest-performance-in-19-years/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Budget|",
+"c": "Nigeria's proposed budget delivers $205 per citizen, lowest among peers",
+"u": "https://businessday.ng/pro/article/nigerias-proposed-budget-delivers-205-per-citizen-lowest-among-peers/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|NGX|",
+"c": "Tinubu's tax proposals raise hopes of renewed $2b foreign interest in NGX",
+"u": "https://businessday.ng/pro/article/tinubus-tax-proposals-raise-hopes-of-renewed-2b-foreign-interest-in-ngx/",
+"src": "BusinessDay",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Subsidy|",
+"c": "Dangote Refinery: Import Licences Undermine Local Refining, We Get Only 40% Crude Locally",
+"u": "https://www.thisdaylive.com/2027/01/01/dangote-refinery-import-licences-undermine-local-refining-we-get-only-40-crude-locally/",
+"src": "ThisDay",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Inflation|",
+"c": "Consumers' economic expectations dip in December amid inflation concerns",
+"u": "https://www.vanguardngr.com/2027/01/consumers-economic-expectations-dip-in-december-amid-inflation-concerns/",
+"src": "Vanguard",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Inflation|",
+"c": "CBN targets single-digit inflation in 2027 — Cardoso",
+"u": "https://www.vanguardngr.com/2027/01/cbn-targets-single-digit-inflation-in-2027-cardoso/",
+"src": "Vanguard",
+"r": 3
+},
+{
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|NGX|",
+"c": "Stock market gains 52.33% in 2026 as market capitalisation hits N230.24tn",
+"u": "https://www.vanguardngr.com/2027/01/stock-market-gains-52-33-in-2026-as-market-capitalisation-hits-n230-24tn/",
+"src": "Vanguard",
+"r": 3
+},
+{
 "s": "2026-12-31",
 "e": "2026-12-31",
 "g": "|Subsidy|",
@@ -726,6 +807,15 @@
 "c": "Libya's Oil Revival Faces a Crisis of Confidence",
 "u": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
 "src": "OilPrice.com",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|NGX|",
+"c": "Nigeria's equities market value more than double in 2026",
+"u": "https://businessday.ng/pro/article/nigerias-equities-market-gains-52-33-in-2026/",
+"src": "BusinessDay",
 "r": 3
 },
 {
