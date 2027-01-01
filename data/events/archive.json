@@ -288,6 +288,15 @@
 "r": 3
 },
 {
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|GlobalProduction|Brent|GlobalConsumption|",
+"c": "US crude oil production falls in October, EIA says",
+"u": "https://boereport.com/2027/01/01/us-crude-oil-production-falls-in-october-eia-says/",
+"src": "BOE Report",
+"r": 3
+},
+{
 "s": "2026-12-31",
 "e": "2026-12-31",
 "g": "|Subsidy|",
