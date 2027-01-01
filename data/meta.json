@@ -1,10 +1,10 @@
 {
- "asof": "2027-01-01T01:31:29Z",
+ "asof": "2027-01-01T02:01:54Z",
  "status": {
   "brent": "ok, 3268 rows to 2026-12-31",
   "gprod": "ok, 59 rows to 2026-11-01",
   "gcons": "ok, 59 rows to 2026-11-01",
-  "ngx": "ok, 4443 rows to 2026-12-30",
+  "ngx": "ok, 4444 rows to 2026-12-31",
   "nig": "ok, 250 rows to 2026-10-01",
   "res": "ok, 244 rows to 2026-12-30",
   "inf": "ok, 287 rows to 2026-11-01",
@@ -16,6 +16,6 @@
   "powG": "ok, NERC factsheets, nothing new",
   "faac": "ok, FMINO FAAC releases, nothing new",
   "faacG": "ok, FMINO FAAC releases, nothing new",
-  "events": "3770 in the archive, 1 new, 3290 shown (237 notes); feeds ok: EIA 10, EIApress 1, OilPrice 8, Rigzone 7, WorldOil 1, OGJ 3, Hellenic 15, BOE 8, GuardianUK 6, gCaptain 2, Investing 6, CBN 2, NGX 3, NM1 3, NM2 10, NM3 12, NM4 6, BD1 6, BD2 39, BD3 31, BD4 32, ThisDay 1, Punch 4, Vanguard 8, DailyTrust 0, Tribune 10, NAN 1, BizPost 2, Whistler 13, DailyPost 9, InvKing 2, MktForces 4, NatAccord 1, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 3, AllAfrica 11, HeadTopics 0, Unemp 52; failed: PT1 (no items in the feed), PT2 (no items in the feed)"
+  "events": "3770 in the archive, 0 new, 3290 shown (237 notes); feeds ok: EIA 10, EIApress 1, OilPrice 8, Rigzone 7, WorldOil 1, OGJ 3, Hellenic 15, BOE 8, GuardianUK 6, gCaptain 2, Investing 6, CBN 2, NGX 3, NM1 3, NM2 10, NM3 12, NM4 6, BD1 6, BD2 39, BD3 31, BD4 32, ThisDay 1, Punch 4, Vanguard 8, DailyTrust 0, Tribune 10, NAN 1, BizPost 2, Whistler 13, DailyPost 9, InvKing 2, MktForces 4, NatAccord 1, AfrOilGas 1, Majorwaves 1, EnergyFocus 1, SweetCrude 3, AllAfrica 11, HeadTopics 0, Unemp 52; failed: PT1 (no items in the feed), PT2 (no items in the feed)"
  }
 }
