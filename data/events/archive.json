@@ -45,6 +45,15 @@
 "r": 3
 },
 {
+"s": "2027-01-01",
+"e": "2027-01-01",
+"g": "|Budget|",
+"c": "BPP warns MDAs against procurement breaches in 2026 budget",
+"u": "https://punchng.com/bpp-warns-mdas-against-procurement-breaches-in-2026-budget/?utm_source=rss.punchng.com&utm_medium=web",
+"src": "Punch",
+"r": 3
+},
+{
 "s": "2026-12-31",
 "e": "2026-12-31",
 "g": "|Subsidy|",
@@ -654,6 +663,15 @@
 "c": "Stock Market Gains 52.33% YtD as Market Cap Hits N230.24tn",
 "u": "https://www.thisdaylive.com/2027/01/01/stock-market-gains-52-33-ytd-as-market-cap-hits-n230-24tn/",
 "src": "ThisDay",
+"r": 3
+},
+{
+"s": "2026-12-31",
+"e": "2026-12-31",
+"g": "|Brent|GlobalProduction|",
+"c": "Libya's Oil Revival Faces a Crisis of Confidence",
+"u": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
+"src": "OilPrice.com",
 "r": 3
 },
 {
